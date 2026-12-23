@@ -82,7 +82,7 @@ class MainActivity : Activity() {
         CrashGuard.install(this)
         restoreTimeout()   // a press left the screen timeout short: put it back
         // apply.sh starting the home on purpose (new settings) is always a fresh try.
-        if (intent?.hasExtra("bridge") == true || intent?.hasExtra("config_b64") == true) CrashGuard.reset(this)
+        if (intent?.let { SetupIntent.trusted(it) } == true) CrashGuard.reset(this)
         // Crashed twice in the last few minutes: stand aside for the TV's own home rather than
         // crash again, so the TV is never stuck going round (CrashGuard.kt). It tries again later.
         if (CrashGuard.standingAside(this) && CrashGuard.openStockHome(this)) {
@@ -98,14 +98,14 @@ class MainActivity : Activity() {
         root = FrameLayout(this).apply { setBackgroundColor(GROUND) }
         setContentView(root)
         hideSystemBars()
-        intent?.let { readExtras(it) }
+        intent?.let { if (SetupIntent.trusted(it)) readExtras(it) }
         io.execute { warmApps() }
         askWatchNextPermission()
         Doorbell.start(this)   // smart home (optional): nothing happens unless a doorbell is set up
         FireWatch.ensure(this)   // Fire TV only, and only once a computer has switched it on
         main.postDelayed({ FireWatch.rebindIfUnbound(applicationContext) }, 10_000L)   // listed but not bound after a force-stop
         // At power-on the page is often asked for before Wi-Fi is up: try again the moment it is.
-        val netBack = object : android.net.ConnectivityManager.NetworkCallback() {
+        val cb = object : android.net.ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: android.net.Network) {
                 main.post { if (waitingForNet) firstLoad.run() else if (loadFailed || offline) connect() }
             }
@@ -117,10 +117,29 @@ class MainActivity : Activity() {
             waitingForNet = true
             main.postDelayed(firstLoadLater, NET_WAIT_MS)
         }
-        if (Build.VERSION.SDK_INT >= 24) cm?.registerDefaultNetworkCallback(netBack)
+        if (Build.VERSION.SDK_INT >= 24) cm?.registerDefaultNetworkCallback(cb)
         else cm?.registerNetworkCallback(   // Android 6: no "default network" call, ask for any network with internet
-            android.net.NetworkRequest.Builder().addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), netBack)
+            android.net.NetworkRequest.Builder().addCapability(android.net.NetworkCapabilities.NET_CAPABILITY_INTERNET).build(), cb)
+        netBack = cb
         if (!waitingForNet) firstLoad.run()
+    }
+
+    private var netBack: android.net.ConnectivityManager.NetworkCallback? = null
+
+    // Android can close and reopen the home (low memory, a crash elsewhere). Without this every new one
+    // left its network listener, page and pending work behind.
+    override fun onDestroy() {
+        netBack?.let { cb ->
+            try { getSystemService(android.net.ConnectivityManager::class.java)?.unregisterNetworkCallback(cb) } catch (e: Exception) {}
+        }
+        netBack = null
+        restoreTimeout(dream = true)   // never leave the TV on the few seconds the screensaver button sets
+        main.removeCallbacksAndMessages(null)
+        web?.let { w -> (w.parent as? ViewGroup)?.removeView(w); w.destroy() }
+        web = null
+        pageReady = false
+        io.shutdown()
+        super.onDestroy()
     }
 
     // Load the last bridge that worked straight away; only probe the others if it fails.
@@ -142,7 +161,7 @@ class MainActivity : Activity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (intent.hasExtra("bridge") || intent.hasExtra("config_b64")) {
+        if (SetupIntent.trusted(intent)) {
             readExtras(intent)
             pageReady = false
             offline = false
@@ -1113,14 +1132,24 @@ class MainActivity : Activity() {
     /** Builds the app list and every banner ahead of time, so the page never waits for them. */
     private fun warmApps() {
         appCache = null
-        appList().forEach { bannerImage(it.first.activityInfo.packageName) }
+        val now = appList().associate { (ri, _) -> ri.activityInfo.packageName to updatedAt(ri.activityInfo.packageName) }
+        // an app that was updated or removed: its old banner and icon go, from memory and from disk
+        (artVersions.keys + now.keys).filter { artVersions[it] != null && artVersions[it] != now[it] }.forEach { banners.remove(it); icons.remove(it) }
+        artVersions = now
+        val keep = now.map { (pkg, v) -> "$pkg-$v-v4.jpg" }.toSet()
+        java.io.File(filesDir, "banners").listFiles()?.filter { it.isFile && it.name !in keep }?.forEach { it.delete() }
+        now.keys.forEach { bannerImage(it) }
     }
+
+    @Volatile private var artVersions: Map<String, Long> = emptyMap()
+
+    private fun updatedAt(pkg: String): Long = try { packageManager.getPackageInfo(pkg, 0).lastUpdateTime } catch (e: Exception) { 0L }
 
     /** The app's TV banner as a JPEG: memory, then disk, then drawn fresh. */
     private fun bannerImage(pkg: String): ByteArray? {
         banners[pkg]?.let { return it }
         val ri = tvApps().firstOrNull { it.activityInfo.packageName == pkg } ?: return null
-        val version = try { packageManager.getPackageInfo(pkg, 0).lastUpdateTime } catch (e: Exception) { 0L }
+        val version = updatedAt(pkg)
         val file = java.io.File(java.io.File(filesDir, "banners").apply { mkdirs() }, "$pkg-$version-v4.jpg")
         val bytes = if (file.exists()) file.readBytes() else bannerBytes(ri)?.also { file.writeBytes(it) }
         if (bytes != null) banners[pkg] = bytes
@@ -1325,6 +1354,7 @@ class MainActivity : Activity() {
                     if (i.component != null && i.component!!.packageName != pkg) i.component = null
                     i.`package` = pkg
                     i.selector = null
+                    noGrants(i)
                     // A channel card opens in a fresh task, and is remembered for one retry: Stremio
                     // already running with a show open swaps its old screen out for a link, and on
                     // an onn 4K Pro (Android 14, with the Home button watch on) that swap can crash
@@ -1342,7 +1372,6 @@ class MainActivity : Activity() {
         return false
     }
 
-    /** A Watch Next row's app and link, by its row id. */
     /**
      * Preview-channel programs of every other app, as the system TV provider hands them to a plain
      * (non-system) app holding READ_TV_LISTINGS. "diag" says what was readable, for docs/RECOMMENDATIONS.md.
@@ -1406,19 +1435,18 @@ class MainActivity : Activity() {
         return false
     }
 
+    /** Hands over to the TV's assistant. Only an intent something on this TV answers counts, so the page can say when none does. */
     private fun openAssistant(query: String? = null): Boolean {
-        val q = query?.replace(Regex("[\\u0000-\\u001f\\u007f]+"), " ")?.trim()?.take(200)
-        if (!q.isNullOrEmpty()) {
-            // the query goes in as an intent extra only: never into a shell, a file path or a URL
-            val withQ = listOf(Intent(Intent.ACTION_ASSIST).putExtra(android.app.SearchManager.QUERY, q),
-                Intent(Intent.ACTION_SEARCH).putExtra(android.app.SearchManager.QUERY, q))
-            for (i in withQ) { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); if (start(i)) return true }
-        }
-        val tries = listOf(Intent(Intent.ACTION_ASSIST), Intent("android.intent.action.VOICE_ASSIST"), Intent(Intent.ACTION_VOICE_COMMAND))
-        for (i in tries) { i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); if (start(i)) return true }
-        return false
+        val q = AssistQuery.clean(query)
+        // the query goes in as an intent extra only: never into a shell, a file path or a URL
+        val withQ = if (q.isEmpty()) emptyList() else
+            listOf(Intent.ACTION_ASSIST, Intent.ACTION_SEARCH).map { Intent(it).putExtra(android.app.SearchManager.QUERY, q) }
+        val plain = listOf(Intent.ACTION_ASSIST, "android.intent.action.VOICE_ASSIST", Intent.ACTION_VOICE_COMMAND).map { Intent(it) }
+        val i = (withQ + plain).firstOrNull { packageManager.resolveActivity(it, 0) != null } ?: return false
+        return start(i)
     }
 
+    /** A Watch Next row's app and link, by its row id. */
     private fun watchNextRow(id: String): Pair<String, String?>? {
         if (!Regex("[0-9]{1,18}").matches(id)) return null
         val uri = android.content.ContentUris.withAppendedId(WATCH_NEXT, id.toLong())
@@ -1498,12 +1526,22 @@ class MainActivity : Activity() {
                 "http", "https" -> {
                     val c = URL(raw).openConnection() as HttpURLConnection
                     c.connectTimeout = 6000; c.readTimeout = 8000
-                    c.inputStream.use { it.readBytes() }
+                    try {
+                        if (c.responseCode !in 200..299) null else c.inputStream.use { Bounded.read(it, MAX_ART) }
+                    } finally {
+                        c.disconnect()
+                    }
                 }
-                "content", "android.resource" -> contentResolver.openInputStream(u)?.use { it.readBytes() }
+                "content", "android.resource" -> contentResolver.openInputStream(u)?.use { Bounded.read(it, MAX_ART) }
                 else -> null
             }
         } catch (e: Exception) { null }
+    }
+
+    /** A link another app published must not hand out access to files or addresses in this app's name. */
+    private fun noGrants(i: Intent) {
+        i.flags = i.flags and (Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or
+            Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION or Intent.FLAG_GRANT_PREFIX_URI_PERMISSION).inv()
     }
 
     private fun openShowLink(uri: String, pkg: String): Boolean {
@@ -1520,6 +1558,7 @@ class MainActivity : Activity() {
             if (i.component != null && i.component!!.packageName != pkg) i.component = null
             i.`package` = pkg
             i.selector = null
+            noGrants(i)
             if (i.resolveActivity(packageManager) == null) false else start(i)
         } catch (e: Exception) {
             false
@@ -1692,7 +1731,7 @@ class MainActivity : Activity() {
             typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
         })
         column.addView(TextView(this).apply {
-            text = "The bridge isn't answering, so shows and picks are hidden. Your apps still work."
+            text = "The home page could not load, so shows and picks are hidden. Your apps still work, and it keeps trying."
             setTextColor(CREAM_2)
             textSize = 17f
             setPadding(0, px(4), 0, px(18))
@@ -1795,6 +1834,7 @@ class MainActivity : Activity() {
             "com.google.android.tv.action.VIEW_INPUTS",
             "android.media.tv.action.SETUP_INPUTS"          // the system list of TV inputs
         )
+        private const val MAX_ART = 8 * 1024 * 1024   // a card picture bigger than this is not shown
         private const val MAX_PHOTOS = 50   // same as MAX_PHOTOS in tv-home/web/app.js and bridge/server.py
         private const val RETRY_MS = 15_000L
         private const val OFFLINE_RETRY_MS = 60_000L   // looking for the bridge while the saved copy shows

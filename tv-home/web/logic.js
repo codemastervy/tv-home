@@ -116,15 +116,56 @@
     return items.filter(function (it) { var k = String(it.title).toLowerCase() + "|" + (it.platform || ""); if (seen[k]) return false; seen[k] = 1; return true; });
   }
 
-  // on-device search: text and/or genre ids, only items of the given platform ids
+  // The on-screen keyboard only has letters and digits, so titles are compared the same way: no accents,
+  // no punctuation ("spiderman" and "spider man" both find "Spider-Man", "pokemon" finds "Pokémon").
+  function fold(s) {
+    s = String(s || "").toLowerCase();
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return s.replace(/&/g, " and ").replace(/['\u2019]/g, "").replace(/[^a-z0-9\u0080-\uffff]+/g, " ").trim();
+  }
+  // How well a title answers what was typed: 4 the title itself, 3 it starts so, 2 a word in it starts
+  // so, 1 it is somewhere inside or in the description, 0 no
+  function score(it, q) {
+    var f = fold(q), t = fold(it.title);
+    if (!f) return 1;
+    var fj = f.replace(/ /g, ""), tj = t.replace(/ /g, "");
+    if (tj === fj) return 4;
+    if (tj.indexOf(fj) === 0) return 3;
+    if ((" " + t).indexOf(" " + f) >= 0) return 2;
+    return tj.indexOf(fj) >= 0 || (" " + fold(it.desc)).indexOf(" " + f) >= 0 ? 1 : 0;
+  }
+
+  // on-device search, best match first: text and/or genre ids, only items of the given platform ids
   function match(items, q, genres, platformIds) {
-    q = String(q || "").trim().toLowerCase();
-    return items.filter(function (it) {
+    q = fold(q);
+    var found = items.filter(function (it) {
       if (platformIds && it.platform && platformIds.indexOf(it.platform) < 0) return false;
-      if (q && (String(it.title).toLowerCase().indexOf(q) < 0 && String(it.desc || "").toLowerCase().indexOf(q) < 0)) return false;
+      if (q && !score(it, q)) return false;
       if (genres && genres.length && !(it.genres || []).some(function (g) { return genres.indexOf(g) >= 0; })) return false;
       return true;
     });
+    if (!q) return found;
+    return found.map(function (it, i) { return { it: it, i: i, s: score(it, q) }; })
+      .sort(function (a, b) { return b.s - a.s || a.i - b.i; }).map(function (x) { return x.it; });
+  }
+
+  // My List: this title to the front
+  function listFirst(list, it) {
+    var k = keyOf(it), hit = list.filter(function (x) { return keyOf(x) === k; });
+    return hit.concat(list.filter(function (x) { return keyOf(x) !== k; }));
+  }
+
+  // Surprise me: nothing you are already watching and nothing offered in the last few goes, unless
+  // that leaves nothing. recent and watching are lists of keys and items.
+  function surprises(items, recent, watching) {
+    var going = (watching || []).map(function (w) { return fold(w.title); });
+    var fresh = items.filter(function (it) { return going.indexOf(fold(it.title)) < 0; });
+    if (!fresh.length) fresh = items;
+    for (var n = (recent || []).length; n > 0; n--) {   // forget the oldest first when the list is short
+      var last = recent.slice(0, n), left = fresh.filter(function (it) { return last.indexOf(keyOf(it)) < 0; });
+      if (left.length) return left;
+    }
+    return fresh;
   }
 
   function pick(items, rnd) { return items.length ? items[Math.floor((rnd || Math.random)() * items.length)] : null; }
@@ -138,6 +179,6 @@
 
   root.Logic = { PLATFORMS: PLATFORMS, GENRES: GENRES, MOODS: MOODS, normalize: normalize, merge: merge, tmdbActive: tmdbActive,
     configured: configured, rowOn: rowOn, platformOfPkg: platformOfPkg, canonGenres: canonGenres, keyOf: keyOf,
-    listHas: listHas, listToggle: listToggle, taste: taste, rank: rank, dedupe: dedupe, match: match, pick: pick, clockText: clockText };
+    listHas: listHas, listToggle: listToggle, taste: taste, rank: rank, dedupe: dedupe, match: match, fold: fold, listFirst: listFirst, surprises: surprises, pick: pick, clockText: clockText };
   if (typeof module !== "undefined") module.exports = root.Logic;
 })(typeof window !== "undefined" ? window : this);

@@ -26,7 +26,7 @@ Pick your option, then follow only its steps.
 |---|---|---|---|
 | **What you get** | The new home screen, nothing else. You use your normal TV remote. | The home screen plus the phone remote, "put on Bluey" search, turning the TV on from the phone, keep watching across apps and an optional Claude assistant. | The home screen and the phone remote with no computer: the bridge runs inside an app on the TV. |
 | **A computer that stays on** | No | Yes: a Mac, a Linux box or a Raspberry Pi at home runs the bridge | No |
-| **Follow** | Steps 1, 2 and 6 below. With no computer at all: step 1, then "Option A with no computer" in step 6. | Steps 1 to 6 below. | [on-tv/README.md](../on-tv/README.md) (it has its own developer mode and install steps). |
+| **Follow** | Steps 1, 2 and 6 below. With no computer at all: step 1, then "Option A with no computer" in step 6. | Steps 1 to 6 below. | [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md) (it has its own developer mode and install steps). |
 
 ### Which steps for your option
 
@@ -34,7 +34,7 @@ Pick your option, then follow only its steps.
 |---|---|
 | A. TV home only | [Step 1](#step-1-developer-mode-on-the-tv-every-option), [step 2](#step-2-get-the-code-and-set-up-python-every-option) and [step 6](#step-6-put-the-tv-home-on-the-tv-options-a-and-b-it-becomes-the-home-the-google-home-stays-on). With no computer at all: step 1, then "Option A with no computer" in step 6. |
 | B. Computer bridge | [Step 1](#step-1-developer-mode-on-the-tv-every-option) to [step 6](#step-6-put-the-tv-home-on-the-tv-options-a-and-b-it-becomes-the-home-the-google-home-stays-on). |
-| C. Lives on the TV | [on-tv/README.md](../on-tv/README.md) |
+| C. Lives on the TV | [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md) |
 
 ## Setting it up with an AI agent
 
@@ -123,7 +123,7 @@ Newer Google TVs (Android 11 and up) may offer only **Wireless
 debugging**, which pairs with a code and uses a random port that changes after a restart.
 For **option A only**, `tv-home/tools/tvadb.py` can reuse Google's paired (encrypted)
 connection: pair and connect with Google's `adb`, then set `TV_ADB_BINARY` and the current `ADB_PORT`. See
-[the paired connection steps](EPSON.md#connect-without-switching-to-plaintext-adb), tested on
+[the paired connection steps](https://github.com/Seagey/couch-tv/blob/main/docs/EPSON.md#connect-without-switching-to-plaintext-adb), tested on
 an Epson LS300. This does not open port 5555 and needs no `adb-shell` Python package for
 `tvadb.py` itself. It does not change the bridge or other tools' transports.
 
@@ -186,8 +186,8 @@ Edit `config.json` (it is private, it never gets committed):
   `phone_remote`.
 
 Every key, with its default: [CONFIG.md](CONFIG.md). Which TV remotes work and which
-keys do what: [REMOTES.md](REMOTES.md). How the phone remote is hosted and how to add it to
-your phone: [REMOTE.md](REMOTE.md).
+keys do what: [REMOTES.md](https://github.com/Seagey/couch-tv/blob/main/docs/REMOTES.md). How the phone remote is hosted and how to add it to
+your phone: [REMOTE.md](https://github.com/Seagey/couch-tv/blob/main/docs/REMOTE.md).
 
 Optional settings (port, Claude location) go in `.env`. Copy `env.example` to `.env`.
 
@@ -232,7 +232,7 @@ devices on your network: Settings, Apps, Chrome, Permissions, Nearby devices, Al
 To keep the bridge running all the time, use `bridge/examples/couch-tv-bridge.plist.example`
 (macOS) or `bridge/examples/couch-tv-bridge.service.example` (Linux). Both set `CLAUDE_BIN` and a
 `PATH`, because a background service does not see your shell's.
-To run it in Docker on a NAS instead, see [DOCKER.md](DOCKER.md).
+To run it in Docker on a NAS instead, see [DOCKER.md](https://github.com/Seagey/couch-tv/blob/main/docs/DOCKER.md).
 
 <details>
 <summary><b>The macOS service logs <code>No route to host</code>, or a laptop bridge stops</b></summary>
@@ -380,7 +380,7 @@ needed: `tv-home/android/gradlew` fetches Gradle 8.11.1 by itself.
    ```
    It prints where the APKs are (`dist/couch-tv-home.apk`, plus `dist/couch-tv-ontv.apk` for
    option C, and `dist/couch-tv-sync.apk`, the experimental two TV sync helper,
-   [SYNC.md](SYNC.md)). The on-TV app carries the phone remote inside it, so for that one the script builds
+   [SYNC.md](https://github.com/Seagey/couch-tv/blob/main/docs/SYNC.md)). The on-TV app carries the phone remote inside it, so for that one the script builds
    `remote/` first, which needs **Node 20.19 or newer**. `apply.sh` finds `dist/couch-tv-home.apk`
    by itself.
 

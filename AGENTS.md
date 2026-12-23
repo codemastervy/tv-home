@@ -29,7 +29,7 @@ On Google TV that does not hold the Home key: run `apply.sh` from a computer for
 watch. Never switch off or uninstall the TV's own home to make this work.
 
 The steps in docs/SETUP.md are numbered 1 to 6. Option A uses steps 1, 2 and 6. Option B uses steps 1 to
-6. Option C follows [on-tv/README.md](on-tv/README.md) (the app `dev.couchtv.ontv`).
+6. Option C follows [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md) (the app `dev.couchtv.ontv`).
 
 ## 0. Before you start (quietly)
 
@@ -130,7 +130,7 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   phone remote cannot press keys or type, because Fire OS blocks an app from using the TV's own
   ADB; option B can, so if they want the full phone remote on a Fire TV, recommend B.
 - **Samsung (Tizen):** do not say no. Offer the Samsung path in
-  [docs/SAMSUNG.md](docs/SAMSUNG.md), with its honest limits, in plain words: "couch-tv goes on
+  [docs/SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md), with its honest limits, in plain words: "couch-tv goes on
   your Samsung as an app, and a computer at home that stays on opens it every time the TV is
   switched on. It is not a true home screen: the remote's Home button still opens Samsung's menu.
   The phone remote works. Netflix plays the show by itself and YouTube opens the video; Prime,
@@ -141,7 +141,7 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   the app itself is possible (opened from Samsung's app row). Also offer the Google TV box as the
   way to get everything. If they choose Samsung, follow docs/SAMSUNG.md for steps 2 to 4 (most
   questions in step 2 still apply; skip picture mode, apply.sh and ADB).
-- **LG (webOS):** do not say no. Offer the LG path in [docs/LG.md](docs/LG.md) the way you offer
+- **LG (webOS):** do not say no. Offer the LG path in [docs/LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md) the way you offer
   the Samsung one, and say first, plainly, how little it has been tried: "There is an LG version
   of couch-tv. It was built from LG's own documentation and has run on thirteen real LGs so far (from
   a 2018/2019 model on webOS 4.10 to a 2025 OLED on webOS 11.2), so on other LG models some of it may still need fixing. Like the Samsung one, it goes on your LG as an app, and a computer at home that
@@ -156,7 +156,7 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   4 (most questions in step 2 still apply; skip picture mode, apply.sh and ADB). Afterwards ask
   them to open an issue on GitHub saying how it went, and write down for them what worked and what
   did not.
-- **Roku (TV or box):** do not say no. Offer the Roku path in [docs/ROKU.md](docs/ROKU.md) the way you offer
+- **Roku (TV or box):** do not say no. Offer the Roku path in [docs/ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md) the way you offer
   the LG one, and say first, and plainly, how little it has been tried: "There is a Roku version of
   couch-tv. It was built from Roku's own documentation and tested against a pretend Roku on a computer and
   a BrightScript simulator, and it has **not been run on a real Roku yet**, so you may be the first and
@@ -183,7 +183,7 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   afterwards with what the read only check printed, and write down for them what worked and what did not.
   Also offer the Google TV box as the way to get everything. The checks below only read, but they still
   wait for the yes in step 3, and anything that shows a PIN or opens a page on the TV waits for it too.
-- **Hisense VIDAA:** offer the VIDAA path in [docs/VIDAA.md](docs/VIDAA.md): "There is a VIDAA version of
+- **Hisense VIDAA:** offer the VIDAA path in [docs/VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md): "There is a VIDAA version of
   couch-tv, in Beta. There is nothing to install on the TV: a computer at home that stays on opens
   couch-tv's home in the TV's own browser every time the TV is switched on (on older firmware it may also
   go on the app row as a tile). It is not a true home screen: the remote's Home button still opens VIDAA's
@@ -207,10 +207,10 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   DevView developer app with a developer account. Neither is there yet, so for now the home stays Philips's.
   You type a PIN the TV shows once, and pairing needs a key from Philips's own TV Remote app that you save
   on this computer yourself; couch-tv does not include it." Follow
-  [docs/PHILIPS-TITAN.md](docs/PHILIPS-TITAN.md): run `scripts/philips-check.py <tv address>` first
+  [docs/PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md): run `scripts/philips-check.py <tv address>` first
   (pairing with `--pair` shows a PIN on the TV). Never fetch, paste or suggest a source for Philips's
   pairing key: they save their own with `scripts/philips-secret.py`. Never use the TV's developer debug
-  port. Testing guide: [docs/PHILIPS-TITAN-TESTING.md](docs/PHILIPS-TITAN-TESTING.md).
+  port. Testing guide: [docs/PHILIPS-TITAN-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN-TESTING.md).
 - **Older Philips with Saphi** (not Android, not Titan OS; roughly 2015 to 2019): offer the Saphi path and do
   not promise a home screen. "There is a Saphi version of couch-tv, in Beta. With a computer at home that
   stays on, you get the phone remote, and if your TV offers a browser to its network remote, couch-tv's
@@ -219,9 +219,9 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   some want a PIN, and some have no network remote at all, so it depends on the model." Run
   `scripts/check-tv.py <tv address>` and `scripts/philips-check.py <tv address>` first. If it wants a
   login, pairing is the Titan OS path above. If they choose it, follow
-  [docs/PHILIPS-SAPHI.md](docs/PHILIPS-SAPHI.md). Never send `activities/browser` before the yes: it opens
-  a page on the TV. Testing guide: [docs/PHILIPS-SAPHI-TESTING.md](docs/PHILIPS-SAPHI-TESTING.md).
-- **Fire TV on Vega OS:** offer the path in [docs/FIRE-VEGA.md](docs/FIRE-VEGA.md), and say plainly that it
+  [docs/PHILIPS-SAPHI.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md). Never send `activities/browser` before the yes: it opens
+  a page on the TV. Testing guide: [docs/PHILIPS-SAPHI-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI-TESTING.md).
+- **Fire TV on Vega OS:** offer the path in [docs/FIRE-VEGA.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md), and say plainly that it
   is Beta, that it needs a free Amazon Developer account, Amazon's Vega tools on a Mac or Linux computer, a
   USB cable once and a computer at home that stays on, that Amazon's Home button still opens Amazon's
   home, that the phone remote only works while couch-tv is in front (no volume, no power off), and that only
@@ -233,16 +233,16 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   on. couch-tv's own home page **does not open on a VIZIO by itself**: VIZIO OS has no browser, takes no
   outside apps, and its app programme is closed. The remote's Home button opens VIZIO's home. Apps open on their own page
   and you pick the show; there is no 'what is playing' title, no typing from the phone and no screenshots.
-  You type a PIN the TV shows once." If they choose the remote, follow [docs/VIZIO.md](docs/VIZIO.md): run
+  You type a PIN the TV shows once." If they choose the remote, follow [docs/VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md): run
   `scripts/vizio-check.py <tv address>` first (`--pair` shows a PIN on the TV). **Beta, only if they ask
   for the home:** `scripts/vizio-web.py` loads couch-tv's home in the TV's own webview (docs/VIZIO.md, "The
   home"). It has been tried on one set (a V4K65X-0810), it waits for the yes in step 3 like everything that
   changes the TV, and it is run by hand: the bridge never opens it by itself. Use only the script, which
   sends name space 4 with an allow listed id (3001 or 17). Never send a URL to `APP_ID` 1 by any route: it
   persists to the TV's NVRAM and can leave the TV's menus dead until a factory reset. Never open a router
-  port. Testing guide: [docs/VIZIO-TESTING.md](docs/VIZIO-TESTING.md).
+  port. Testing guide: [docs/VIZIO-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO-TESTING.md).
 - **Panasonic Viera (My Home Screen, or older Vieras with network control):** offer the Panasonic path in
-  [docs/PANASONIC.md](docs/PANASONIC.md): "There is a Panasonic version of couch-tv, in Beta. There is
+  [docs/PANASONIC.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md): "There is a Panasonic version of couch-tv, in Beta. There is
   nothing to install on the TV: a computer at home that stays on opens couch-tv's home in the TV's web
   browser a few seconds after the TV is switched on. It is not a true home screen: the browser's own bar
   stays visible, and the remote's Home button still opens Panasonic's home. The phone remote works: keys,
@@ -251,7 +251,7 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   pair." A Panasonic Google TV model is a normal couch-tv TV, not this path. Run
   `scripts/panasonic-check.py <tv address>` first (it presses no key); pairing with `--pair` makes the TV
   show a PIN.
-- **Apple TV (Beta):** do not say no. Offer the path in [docs/APPLE-TV.md](docs/APPLE-TV.md), and say first,
+- **Apple TV (Beta):** do not say no. Offer the path in [docs/APPLE-TV.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md), and say first,
   plainly: "With a computer at home that stays on, the phone remote works on an Apple TV: arrows, OK, Back,
   Play, sleep and wake, and opening any app. You type a PIN the Apple TV shows once. couch-tv's home also
   comes as an Apple TV app, Couch TV, with the same scenes, clock, Keep watching and apps, and the computer
@@ -265,7 +265,7 @@ Check the answer against [docs/TV-COMPATIBILITY.md](docs/TV-COMPATIBILITY.md):
   Mac: without one, offer the remote only. Signing in to Xcode is theirs to do (never ask for the Apple ID
   password), and their team id goes only in `tvos/Config/Signing.mine.xcconfig`, which git ignores.
 - **TiVo OS on a TV built by Vestel (JVC, Telefunken and others, Beta):** do not say no. Offer the path in
-  [docs/TIVO.md](docs/TIVO.md), and say first, plainly: "There is a TiVo OS version of couch-tv, in Beta,
+  [docs/TIVO.md](https://github.com/Seagey/couch-tv/blob/main/docs/TIVO.md), and say first, plainly: "There is a TiVo OS version of couch-tv, in Beta,
   worked out on one real JVC. There is nothing to install on the TV. With a computer at home that stays on,
   the phone remote works, and couch-tv opens itself in the TV's own browser a little while after the TV is
   switched on. You add couch-tv once as the first Speed Dial tile in that browser, typing its address with
@@ -331,10 +331,10 @@ recommend C (A if they only want the home screen). Write the choice down; the re
   the shows up while it installs, so run it again after changing them. Option C: there is no
   `config.json`, so they turn it on later from the phone (TV, Kids mode) or the TV's setup page. Apple TV: it works
   in Couch TV with the bridge; say that the Apple TV's own TV button still opens Apple's home, and walk them through
-  Apple's Restrictions and each app's kids profile ([docs/APPLE-TV.md](docs/APPLE-TV.md#kids-mode)). Roku: not yet.
+  Apple's Restrictions and each app's kids profile ([docs/APPLE-TV.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md#kids-mode)). Roku: not yet.
 - Option B, optional: "Do you want to bring in your past Netflix or YouTube history so 'keep
   watching' and suggestions start smart?" If yes, walk them through
-  [bridge/IMPORT.md](bridge/IMPORT.md) later. They download their own files. You never sign in to
+  [bridge/IMPORT.md](https://github.com/Seagey/couch-tv/blob/main/bridge/IMPORT.md) later. They download their own files. You never sign in to
   their accounts.
 
 ### 2.3 How the home looks
@@ -552,7 +552,7 @@ Ask: "Ready for me to set it up? You can undo all of it." Wait for a clear yes.
    sure each computer that will talk to the TV has been allowed first anyway, and for option C that
    the on-TV app's **Connect ADB** has been allowed.
 5. Follow docs/SETUP.md for their option (A: steps 1, 2 and 6; B: steps 1 to 6;
-   C: [on-tv/README.md](on-tv/README.md)). Run `tv-home/tools/survey-tv.py` before `apply.sh`.
+   C: [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md)). Run `tv-home/tools/survey-tv.py` before `apply.sh`.
    Option A: run `apply.sh` with no `BRIDGE_URL`. Option B: with `BRIDGE_URL`. It copies the app
    with `tvadb.py`, which falls back to a slower copy by itself if the TV stalls; let it finish.
    If it ends with "this computer can no longer reach it", ask them to check the TV is on and on
@@ -580,7 +580,7 @@ Ask: "Ready for me to set it up? You can undo all of it." Wait for a clear yes.
 
 ## Two TVs in sync (only if they ask)
 
-If someone asks for two TVs to play the same show together, read [docs/SYNC.md](docs/SYNC.md) and
+If someone asks for two TVs to play the same show together, read [docs/SYNC.md](https://github.com/Seagey/couch-tv/blob/main/docs/SYNC.md) and
 follow it, including its section for you. It is experimental: say so, say how little it has been
 tried, and say that Samsung, LG, VIDAA, VIZIO, Panasonic and Roku cannot do it (a Google TV box or Fire TV stick
 plugged in fixes that). It needs the same read back and the same clear yes as everything else

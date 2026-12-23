@@ -23,11 +23,11 @@ Thanks devmaliakbar (#221) and Hiren-Patel1 (#218). On an Android TV the home's 
 Home settings, About now has a **Restart home** row. It starts the home again from scratch, the way a force-stop in the TV's Settings, Apps and then Home would: a new WebView, the bridge looked for again, nothing kept from the old page's cache. Every setting stays. It is for seeing a change made on the computer without walking to the TV settings. With an app from before this row, or outside the TV home app, it reloads the page instead. Thanks janooh37-hue (#217).
 ### 14 November 2026: two more real LGs, and `--apps tv` pairs by itself (on main, in the next release)
 
-Thanks Anshul7171 (#219) and adri07 (#220). An LG NANO80TNA (webOS 5.6.2) ran app only with no bridge, and an LG 28TQ515S smart monitor (webOS 7.6.0) ran the bridge in Docker on a Synology; both work, so LG is now at thirteen real TVs. `lg/build.py --apps tv` no longer stops when the TV has not accepted the remote: it asks for it itself, with no bridge, and says to move the highlight to Accept before pressing OK. `check-tv.py` no longer calls the LG path untested. [LG.md](LG.md) now says to keep the Developer Mode app open while `--getkey` runs, to prefer `--apps tv` over a saved list (the icon addresses go stale), that the dock follows couch-tv's own order, and that `prisoner` cannot read `/usr/palm/applications`. [DOCKER.md](DOCKER.md) has the Windows `scp -O` and `cmd /c` notes for a Synology.
+Thanks Anshul7171 (#219) and adri07 (#220). An LG NANO80TNA (webOS 5.6.2) ran app only with no bridge, and an LG 28TQ515S smart monitor (webOS 7.6.0) ran the bridge in Docker on a Synology; both work, so LG is now at thirteen real TVs. `lg/build.py --apps tv` no longer stops when the TV has not accepted the remote: it asks for it itself, with no bridge, and says to move the highlight to Accept before pressing OK. `check-tv.py` no longer calls the LG path untested. [LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md) now says to keep the Developer Mode app open while `--getkey` runs, to prefer `--apps tv` over a saved list (the icon addresses go stale), that the dock follows couch-tv's own order, and that `prisoner` cannot read `/usr/palm/applications`. [DOCKER.md](https://github.com/Seagey/couch-tv/blob/main/docs/DOCKER.md) has the Windows `scp -O` and `cmd /c` notes for a Synology.
 
 ### 14 November 2026: VIZIO, couch-tv's home in the TV's own webview, Beta (on main, in the next release)
 
-Thanks lukionsp (#206). On a VIZIO, `scripts/vizio-web.py` can now load couch-tv's home (the bridge's `/tv/`) in the TV's own webview, through VIZIO OS's web app launcher. `--probe` finds which launcher id your set accepts with a test page that reports back, and `--url` puts the home up. It is Beta and has been tried on one set, a V4K65X-0810 on VIZIO OS 86.920.9.3; the webview is slow, so a single scene works best. It is off unless you run it: the bridge never opens it by itself, and a new install behaves exactly as before. For safety, couch-tv only sends a page with name space 4 and an allow listed launcher id (3001 or 17), checked in the one function that builds the request, and only a plain `http://` or `https://` address. It refuses `APP_ID` 1, the TV's main menu, where a saved address can leave the menus dead until a factory reset. Steps and the safety note: [VIZIO.md](VIZIO.md#the-home).
+Thanks lukionsp (#206). On a VIZIO, `scripts/vizio-web.py` can now load couch-tv's home (the bridge's `/tv/`) in the TV's own webview, through VIZIO OS's web app launcher. `--probe` finds which launcher id your set accepts with a test page that reports back, and `--url` puts the home up. It is Beta and has been tried on one set, a V4K65X-0810 on VIZIO OS 86.920.9.3; the webview is slow, so a single scene works best. It is off unless you run it: the bridge never opens it by itself, and a new install behaves exactly as before. For safety, couch-tv only sends a page with name space 4 and an allow listed launcher id (3001 or 17), checked in the one function that builds the request, and only a plain `http://` or `https://` address. It refuses `APP_ID` 1, the TV's main menu, where a saved address can leave the menus dead until a factory reset. Steps and the safety note: [VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md#the-home).
 
 ### 14 November 2026: input tiles for each TV, and a picture on an input tile (on main, in the next release)
 
@@ -63,7 +63,7 @@ The phone remote now has every sentence in Brazilian Portuguese: the 27 Kids mod
 
 ### 14 November 2026: TV home over paired Wireless debugging, tested on an Epson LS300 (on main, in the next release)
 
-`tv-home/tools/tvadb.py` can now install and test the TV home over a Wireless debugging connection you have already paired with Google's `adb`, without opening port 5555. `apply.sh` goes through `tvadb.py` too, but has not been tried this way yet. It is opt in: set `TV_ADB_BINARY` to that `adb` and `ADB_PORT` to the current connection port. Without `TV_ADB_BINARY` nothing changes, and the bridge, the phone remote and the other tools still use plain ADB on the fixed port. Tested on one Epson LS300 projector (Android TV 14): install, apps, the projector remote's buttons and a restart worked. The Home button on stock LS300 firmware, and the LS650, LS800 and LS500, are untested ([EPSON.md](EPSON.md)). Thanks mazzanfar (#194).
+`tv-home/tools/tvadb.py` can now install and test the TV home over a Wireless debugging connection you have already paired with Google's `adb`, without opening port 5555. `apply.sh` goes through `tvadb.py` too, but has not been tried this way yet. It is opt in: set `TV_ADB_BINARY` to that `adb` and `ADB_PORT` to the current connection port. Without `TV_ADB_BINARY` nothing changes, and the bridge, the phone remote and the other tools still use plain ADB on the fixed port. Tested on one Epson LS300 projector (Android TV 14): install, apps, the projector remote's buttons and a restart worked. The Home button on stock LS300 firmware, and the LS650, LS800 and LS500, are untested ([EPSON.md](https://github.com/Seagey/couch-tv/blob/main/docs/EPSON.md)). Thanks mazzanfar (#194).
 
 ### 14 November 2026: Brazilian Portuguese on the TV home and the phone remote (on main, in the next release)
 
@@ -151,11 +151,11 @@ The home now speaks Hebrew (עברית), including the TV's own `he` or older `i
 
 ### 13 November 2026: Ask on the TV with more AI services (on main, in the next release)
 
-On-TV mode's Ask is no longer Claude only: the setup page has a service picker for Claude, OpenAI, Google Gemini, OpenRouter, Groq, Mistral, another service that copies OpenAI's API, or a model on a computer at home (Ollama, LM Studio, llama.cpp). Claude Haiku 5.5 stays the default and an existing Claude key keeps working. A key only ever goes to the address it was saved for, `GET /api/settings` never returns it, plain http is allowed only on your home network, and Ask stays off for a kids profile. Ask is now told which apps the TV has, so it stops trying apps you do not have, and says what went wrong instead of a bare "Done.". See [ASK-PROVIDERS.md](ASK-PROVIDERS.md). Thanks iarhamanwaar (#140).
+On-TV mode's Ask is no longer Claude only: the setup page has a service picker for Claude, OpenAI, Google Gemini, OpenRouter, Groq, Mistral, another service that copies OpenAI's API, or a model on a computer at home (Ollama, LM Studio, llama.cpp). Claude Haiku 5.5 stays the default and an existing Claude key keeps working. A key only ever goes to the address it was saved for, `GET /api/settings` never returns it, plain http is allowed only on your home network, and Ask stays off for a kids profile. Ask is now told which apps the TV has, so it stops trying apps you do not have, and says what went wrong instead of a bare "Done.". See [ASK-PROVIDERS.md](https://github.com/Seagey/couch-tv/blob/main/docs/ASK-PROVIDERS.md). Thanks iarhamanwaar (#140).
 
 ### 13 November 2026: Xiaomi TVs, Couch TV in PatchWall's place, and a lighter home page on 1 GB TVs (on main, in the next release)
 
-In the on-TV app on a Xiaomi or Redmi TV, a setup page switch (off by default, Xiaomi only) makes the remote's PatchWall button, PatchWall's tile and power on open Couch TV, but never over an HDMI or TV input wake. The Home button is not changed. On low memory TVs the home page is now released only when Android says memory is critical, and comes back when the app does. See [on-tv/README.md](../on-tv/README.md). Thanks gauharjk (#151).
+In the on-TV app on a Xiaomi or Redmi TV, a setup page switch (off by default, Xiaomi only) makes the remote's PatchWall button, PatchWall's tile and power on open Couch TV, but never over an HDMI or TV input wake. The Home button is not changed. On low memory TVs the home page is now released only when Android says memory is critical, and comes back when the app does. See [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md). Thanks gauharjk (#151).
 
 ### 13 November 2026: An Open the home button on the on-TV setup screen (on main, in the next release)
 
@@ -175,11 +175,11 @@ On a Philips 43PUS8546/12 the TV home came back to the front half a second after
 
 ### 13 November 2026: LG Developer Mode extend, five app logos and a Dutch home (on main, in the next release)
 
-On an LG with no bridge, the home now asks once a week "Extend Developer Mode?" and stays on screen until answered, so LG does not remove couch-tv when the session runs out. There is an `extend` quick button (off until you add it) and a Dev mode tile in the dock that opens LG's own Developer Mode app. VTM GO, VRT MAX, Stremio, Amazon Alexa and YouTube Cobalt AdFree get their logos, and the TV home speaks Dutch (`nl`, Belgium). See [LG.md](LG.md). Thanks JensDevold (#142).
+On an LG with no bridge, the home now asks once a week "Extend Developer Mode?" and stays on screen until answered, so LG does not remove couch-tv when the session runs out. There is an `extend` quick button (off until you add it) and a Dev mode tile in the dock that opens LG's own Developer Mode app. VTM GO, VRT MAX, Stremio, Amazon Alexa and YouTube Cobalt AdFree get their logos, and the TV home speaks Dutch (`nl`, Belgium). See [LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md). Thanks JensDevold (#142).
 
 ### 13 November 2026: A Hisense VIDAA home with no computer, and Spotify on the Now playing card (on main)
 
-A VIDAA TV can now run couch-tv's home as a small website the Couch TV tile opens, so the clock, scenes or your photos, weather and Home settings keep working with the computer off (`scripts/build-standalone.sh`, [VIDAA.md](VIDAA.md), "No computer: a standalone home"). On Vercel it also shows what's playing on your Spotify account, with a Play on TV button that moves the music to the TV. With the bridge, a new optional Spotify login fills the Now playing card when the TV itself shows nothing (a VIDAA, LG, Samsung or Roku, or music on a phone). Both stay off until you set them up. VIDAA also gets a `tile_id` setting for moving the tile to a new address. Thanks Matthew-Klette (#141).
+A VIDAA TV can now run couch-tv's home as a small website the Couch TV tile opens, so the clock, scenes or your photos, weather and Home settings keep working with the computer off (`scripts/build-standalone.sh`, [VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md), "No computer: a standalone home"). On Vercel it also shows what's playing on your Spotify account, with a Play on TV button that moves the music to the TV. With the bridge, a new optional Spotify login fills the Now playing card when the TV itself shows nothing (a VIDAA, LG, Samsung or Roku, or music on a phone). Both stay off until you set them up. VIDAA also gets a `tile_id` setting for moving the tile to a new address. Thanks Matthew-Klette (#141).
 
 ### 13 November 2026: Smaller fixes (on main, in the next release)
 
@@ -191,7 +191,7 @@ Off unless you switch it on in Home settings, under Look. After a wait on the ho
 
 ### 13 November 2026: Hisense VIDAA, working on a real TV (Beta, on main, in the next release)
 
-Matthew Klette (#128) got couch-tv running on a real Hisense 55U7N (VIDAA 9): login, pairing, the phone remote, opening apps and a native Couch TV tile all work. New `keep_home` option (off by default) brings couch-tv back when the TV falls to VIDAA's home. Setup: [VIDAA.md](VIDAA.md). Thanks Matthew.
+Matthew Klette (#128) got couch-tv running on a real Hisense 55U7N (VIDAA 9): login, pairing, the phone remote, opening apps and a native Couch TV tile all work. New `keep_home` option (off by default) brings couch-tv back when the TV falls to VIDAA's home. Setup: [VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md). Thanks Matthew.
 
 ### 13 November 2026: Quick Home presses on a Xiaomi TV (on main, in the next release)
 
@@ -199,7 +199,7 @@ On a Xiaomi TV the Home button watch now also catches the Home key and the Mi lo
 
 ### 13 November 2026: Philips Titan OS, first read only look at a real TV (on main, in the next release)
 
-A 43PUS8909/12 answered the check: its remote API, its network announcement and a browser activity are real. Pairing, keys, volume, apps and the home have not run on it yet, so Titan OS stays Beta, phone remote only. Also better: connections are reused, a TV that does not answer now says why, and the serial number is hidden in what the check prints. `scripts/find-tvs.py` lists a Philips TV and `scripts/philips-setup.py <address>` goes from address to a config entry. See [PHILIPS-TITAN.md](PHILIPS-TITAN.md). Thanks googlarz (#144).
+A 43PUS8909/12 answered the check: its remote API, its network announcement and a browser activity are real. Pairing, keys, volume, apps and the home have not run on it yet, so Titan OS stays Beta, phone remote only. Also better: connections are reused, a TV that does not answer now says why, and the serial number is hidden in what the check prints. `scripts/find-tvs.py` lists a Philips TV and `scripts/philips-setup.py <address>` goes from address to a config entry. See [PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md). Thanks googlarz (#144).
 
 ### 12 November 2026: Kids mode, New and optional (on main, in the next release)
 
@@ -208,20 +208,20 @@ Off unless you switch it on for someone. A kids profile's home shows only a shel
 ### 12 November 2026: Philips, Panasonic and Fire TV on Vega OS, Beta
 
 Four more paths, each with a computer at home that stays on, and on each the maker's own Home button still opens the maker's home:
-- **Philips with Titan OS:** the phone remote (power, keys, volume, inputs, apps; one real TV has answered the read only check, pairing is still to be tried). couch-tv's home needs a Titan app, from Titan's store or its DevView developer app, which is not there yet ([PHILIPS-TITAN.md](PHILIPS-TITAN.md)).
-- **Older Philips with Saphi:** the phone remote, and couch-tv's page in the TV's browser where the set offers one ([PHILIPS-SAPHI.md](PHILIPS-SAPHI.md)).
-- **Panasonic Viera (My Home Screen):** the phone remote, and couch-tv's page opens itself in the TV's browser ([PANASONIC.md](PANASONIC.md)).
-- **Fire TV on Vega OS:** an app you build once with Amazon's free tools, opened by the bridge ([FIRE-VEGA.md](FIRE-VEGA.md)).
+- **Philips with Titan OS:** the phone remote (power, keys, volume, inputs, apps; one real TV has answered the read only check, pairing is still to be tried). couch-tv's home needs a Titan app, from Titan's store or its DevView developer app, which is not there yet ([PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md)).
+- **Older Philips with Saphi:** the phone remote, and couch-tv's page in the TV's browser where the set offers one ([PHILIPS-SAPHI.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md)).
+- **Panasonic Viera (My Home Screen):** the phone remote, and couch-tv's page opens itself in the TV's browser ([PANASONIC.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md)).
+- **Fire TV on Vega OS:** an app you build once with Amazon's free tools, opened by the bridge ([FIRE-VEGA.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md)).
 
 If you have one of these TVs, each has a short read only first test, and an issue saying how it went helps everyone after you.
 
 ### 12 November 2026: VIZIO, New (Beta)
 
-couch-tv can now drive a VIZIO on SmartCast or VIZIO OS from the phone remote: power, volume, inputs and opening apps, with a computer at home. couch-tv's own home page does not open on a VIZIO by itself (no browser, no sideloading, and VIZIO's app programme is closed to outsiders). It is new and has not been on a real VIZIO yet: if you have one, the first test only reads and takes about 15 minutes ([VIZIO-TESTING.md](VIZIO-TESTING.md)). Setup and limits: [VIZIO.md](VIZIO.md).
+couch-tv can now drive a VIZIO on SmartCast or VIZIO OS from the phone remote: power, volume, inputs and opening apps, with a computer at home. couch-tv's own home page does not open on a VIZIO by itself (no browser, no sideloading, and VIZIO's app programme is closed to outsiders). It is new and has not been on a real VIZIO yet: if you have one, the first test only reads and takes about 15 minutes ([VIZIO-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO-TESTING.md)). Setup and limits: [VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md).
 
 ### 10 November 2026: Roku (built; first real Roku TV ran the channel on 12 November)
 
-couch-tv now has a Roku version. Roku channels are not web pages, so the home is drawn again as a native channel (the Night scenes with the clock in them, date and weather, the people switch, Keep watching and your apps), and the bridge talks to the Roku over its own network protocol and opens the channel every time the TV is switched on. It was built from Roku's documentation and tested against a test Roku and a BrightScript simulator. **Update, 13 November 2026:** it has now run on a real Roku TV (an Element, Roku OS 16, channel only). Roku OS 16 refuses a channel's own network calls to its TV, so with no computer at home the app row came up empty. The build now has `roku/build.py --apps-from <roku address>`, which copies the Roku's apps and icons into the channel (rebuild after installing new apps; a computer at home does not have this limit), the dock opens apps directly when the Roku says no, and `--install` takes `--password` for Windows (thanks mjiles, #152). The bridge path and the power on hook are still not seen on a real Roku, so if you have one, please open an issue saying how it went. Setup and limits: [ROKU.md](ROKU.md).
+couch-tv now has a Roku version. Roku channels are not web pages, so the home is drawn again as a native channel (the Night scenes with the clock in them, date and weather, the people switch, Keep watching and your apps), and the bridge talks to the Roku over its own network protocol and opens the channel every time the TV is switched on. It was built from Roku's documentation and tested against a test Roku and a BrightScript simulator. **Update, 13 November 2026:** it has now run on a real Roku TV (an Element, Roku OS 16, channel only). Roku OS 16 refuses a channel's own network calls to its TV, so with no computer at home the app row came up empty. The build now has `roku/build.py --apps-from <roku address>`, which copies the Roku's apps and icons into the channel (rebuild after installing new apps; a computer at home does not have this limit), the dock opens apps directly when the Roku says no, and `--install` takes `--password` for Windows (thanks mjiles, #152). The bridge path and the power on hook are still not seen on a real Roku, so if you have one, please open an issue saying how it went. Setup and limits: [ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md).
 
 ### 10 November 2026: Android 6 (experimental, on main, in the next release)
 
@@ -237,7 +237,7 @@ Thirty four people have forked couch-tv now. From [killy10o10](https://github.co
 
 - **Bluetooth and Network buttons** at the top right of the home. Fire OS's long-press Home menu has neither. On a Fire TV they open Amazon's own screens; any other TV gets Android's standard ones. They need the "lives on the TV" app (option C): on a Fire TV they are on by default, on other TVs switch them on in Home settings, quick buttons.
 - **Amazon's own YouTube app** on Fire TV is now recognised, with its logo, so it sorts and opens like YouTube does everywhere else.
-- **A Fire TV Stick guide**, written on the stick itself: [FIRE-TV-STICK.md](FIRE-TV-STICK.md).
+- **A Fire TV Stick guide**, written on the stick itself: [FIRE-TV-STICK.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-TV-STICK.md).
 
 And from [Justin1491](https://github.com/Justin1491/couch-tv): the bridge stops trying to reach a TV that has not been paired yet, instead of retrying in the background. The two buttons came in 0.5.
 
@@ -247,7 +247,7 @@ Both TV apps now install on Android 7.1, so the Fire TV Stick 4K (1st gen) and o
 
 ### 1 November 2026: LG TVs
 
-couch-tv now has an LG version, done the same way as the Samsung one: it goes on your LG as an app through LG's Developer Mode, and the computer at home opens it every time the TV is switched on. It was built from LG's own documentation and tested against a stand-in, so if you have an LG, you would be among the first to run it: give this repo to your agent, and please open an issue saying how it went. Setup and limits: [LG.md](LG.md). (It has since run on ten real LGs.)
+couch-tv now has an LG version, done the same way as the Samsung one: it goes on your LG as an app through LG's Developer Mode, and the computer at home opens it every time the TV is switched on. It was built from LG's own documentation and tested against a stand-in, so if you have an LG, you would be among the first to run it: give this repo to your agent, and please open an issue saying how it went. Setup and limits: [LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md). (It has since run on ten real LGs.)
 
 ## October 2026
 
@@ -255,7 +255,7 @@ couch-tv now has an LG version, done the same way as the Samsung one: it goes on
 
 Sixteen people have forked couch-tv so far, and six of them built something worth having. The best of it is now in the main repo, credited to each of them. Download the new apps from [the Releases page](https://github.com/Seagey/couch-tv/releases) (or ask your agent to update).
 
-- **Fire TV sticks and Fire TV Cube (Fire OS).** The "lives on the TV" app now takes the Home key back: Amazon's own home cannot be switched off, so the app sees it come up and puts couch-tv's home straight back on top. Amazon's home still flashes up for a moment first. It needs three one-off grants from a computer: [on-tv/README.md](../on-tv/README.md#fire-tv-fire-os). Confirmed on a Fire TV Stick 4K (2nd gen, Fire OS 8) by [killy10o10](https://github.com/Seagey/couch-tv/issues/3).
+- **Fire TV sticks and Fire TV Cube (Fire OS).** The "lives on the TV" app now takes the Home key back: Amazon's own home cannot be switched off, so the app sees it come up and puts couch-tv's home straight back on top. Amazon's home still flashes up for a moment first. It needs three one-off grants from a computer: [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md#fire-tv-fire-os). Confirmed on a Fire TV Stick 4K (2nd gen, Fire OS 8) by [killy10o10](https://github.com/Seagey/couch-tv/issues/3).
 - **Older TVs no longer crash on open.** Both TV apps used a part of Android that only Android 11 and newer have. On Android 9 and 10 (most Fire TV sticks, and many older Android TVs) the home crashed as it opened. Fixed and checked on an Android 9 emulator: the old apps crash, the new ones open.
 - **Keep watching with no computer.** With no bridge (option A), Keep watching now fills from Android's own Watch Next list: what each app says you are part way through, with its picture and how far in you are.
 - **Smart home, if you want it.** If you run Home Assistant, the home can show your air conditioning (each room, warmer, cooler, on, off, mode), your scenes as tiles, and a doorbell card with the door camera over whatever is playing. It is off for everyone unless they set it up, and your agent asks first ([CONFIG.md](CONFIG.md), Smart home).
@@ -273,17 +273,17 @@ What is the same on a Samsung: the home (scenes, clock, weather, your apps in yo
 
 What is different on a Samsung:
 
-- **You need a computer that stays on at home** (a Mac, a Linux box or a Raspberry Pi on the same Wi-Fi, [option B](../README.md#three-ways-to-run-it)). It opens couch-tv every time the TV is switched on, and it is what the phone remote and the assistant talk to. Without it you open couch-tv yourself from Samsung's app row, or Samsung's Autorun Last App setting reopens it when the TV comes on (reported on a Samsung Smart Monitor M8, [SAMSUNG.md](SAMSUNG.md)).
+- **You need a computer that stays on at home** (a Mac, a Linux box or a Raspberry Pi on the same Wi-Fi, [option B](../README.md#three-ways-to-run-it)). It opens couch-tv every time the TV is switched on, and it is what the phone remote and the assistant talk to. Without it you open couch-tv yourself from Samsung's app row, or Samsung's Autorun Last App setting reopens it when the TV comes on (reported on a Samsung Smart Monitor M8, [SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md)).
 - **It is an app that opens itself, not a true home screen.** Samsung does not let any app replace its home. The TV remote's own Home button still opens Samsung's menu; Home on the phone remote brings couch-tv back.
 - **Playing a show.** Netflix opens the show and starts it by itself. YouTube opens the video. Prime Video, Stan, Binge, Paramount+ and Apple TV are handed the title by the couch-tv app on the TV, the way Samsung's own guide does it; so far Prime has been seen opening, the title page itself is still to be confirmed. Disney+ and the rest open on their home page and you pick the show.
 - **No reading the screen.** Samsung gives no screenshots and no "what is playing" to the network. So Play is pressed by timing, not by looking (only Netflix's timing is tested so far), and on a "Who's watching?" screen couch-tv takes the highlighted profile, usually the first, rather than yours by name.
 - **You install the app yourself**, with a free tool and your own Samsung account sign-in, after turning on the TV's Developer Mode. A firmware update can turn Developer Mode off again; then you repeat one step.
 - No picture mode switch and no ADB tools (those are Android only).
 
-One bridge can run your Google TVs and your Samsung together, and the phone remote switches between them. Full guide, limits and undo: [SAMSUNG.md](SAMSUNG.md).
+One bridge can run your Google TVs and your Samsung together, and the phone remote switches between them. Full guide, limits and undo: [SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md).
 
 ### 28 to 29 October 2026: Every TV
 
 - "Put on X" now gets past "Who's watching?" on Android TVs: it presses your profile (you list your names per person, [CONFIG.md](CONFIG.md)) and then Play.
-- The phone remote no longer opens to a white page when the phone has just woken up ([REMOTE.md](REMOTE.md)).
+- The phone remote no longer opens to a white page when the phone has just woken up ([REMOTE.md](https://github.com/Seagey/couch-tv/blob/main/docs/REMOTE.md)).
 - The TV home works on older TV browsers too (the 2021 Frame showed no photos and two clocks).

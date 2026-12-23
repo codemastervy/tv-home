@@ -8,7 +8,7 @@
   var R = { hi: 0, xr: 0, xi: 0 };
   var cfg = null, plats = [], pub = [], rows = [], listItems = [], hero = null, heroKey = "", prevZone = "grid";
   var OV = null;   // the open overlay: {kind: "search"|"list"|"surprise"|"sheet", ...}
-  var LIST_KEY = "tvhome.mylist", seq = 0, lastPick = "";
+  var LIST_KEY = "tvhome.mylist", RECENT_KEY = "tvhome.surprised", RECENT_MAX = 12, TYPING_MS = 350, seq = 0, recent = [], typing = null;
   var KEYS = "abcdefghijklmnopqrstuvwxyz0123456789".split("");
   var KB_COLS = 8;
 
@@ -33,6 +33,8 @@
     C = c;
     var saved = C.kept(LIST_KEY);
     listItems = Array.isArray(saved) ? saved : [];
+    var was = C.kept(RECENT_KEY);
+    recent = Array.isArray(was) ? was : [];
     R.apply();
     R.tick();
     setInterval(R.tick, 15000);
@@ -340,8 +342,10 @@
     runSearch();
     draw();
   };
-  function runSearch() {
+  // typing: the titles on your apps show at once; TMDB (when it is on) is only asked once the typing stops
+  function runSearch(later) {
     var o = OV; if (!o || o.kind !== "search") return;
+    clearTimeout(typing); typing = null;
     var my = ++o.ticket || (o.ticket = 1); o.ticket = my;
     var chip = o.chip != null ? chipList().filter(function (c) { return c.id === o.chip; })[0] : null;
     var genres = chip ? chip.genres : [];
@@ -350,6 +354,11 @@
       o.res = L.rank(p, L.taste(listItems.concat(shows()), 2)).slice(0, 12); o.heading = "on_apps"; o.busy = false; return;
     }
     o.heading = "results"; o.busy = true;
+    if (later && L.tmdbActive(cfg)) {
+      o.res = L.dedupe(L.match(p, o.q, genres, plats.map(function (x) { return x.id; }))); o.r = 0;
+      typing = setTimeout(function () { runSearch(false); }, TYPING_MS);
+      return;
+    }
     S.search(cfg, plats, o.q, genres, { pool: p }).then(function (res) {
       if (!OV || OV.kind !== "search" || OV.ticket !== my) return;
       OV.res = res; OV.busy = false; OV.r = 0; draw();
@@ -406,7 +415,7 @@
   function typed(ch) {
     var o = OV; if (!o || o.kind !== "search") return;
     if (ch === "\b") o.q = o.q.slice(0, -1); else if (o.q.length < 40) o.q += ch;
-    runSearch(); draw();
+    runSearch(true); draw();
   }
   function searchOk() {
     var o = OV;
@@ -442,9 +451,12 @@
     draw();
   };
   function pickOne() {
-    var p = pool(), c = p.filter(function (x) { return L.keyOf(x) !== lastPick; });
-    var it = L.pick(c.length ? c : p);
-    if (it) lastPick = L.keyOf(it);
+    var it = L.pick(L.surprises(pool(), recent, shows()));
+    if (it) {
+      var k = L.keyOf(it);
+      recent = [k].concat(recent.filter(function (x) { return x !== k; })).slice(0, RECENT_MAX);
+      C.keep(RECENT_KEY, recent);
+    }
     OV.it = it;
   }
   function drawSurprise() {
@@ -485,8 +497,15 @@
     if (!OV) return false;
     var it = OV.kind === "search" && OV.pane === "res" ? OV.res[OV.r] : OV.kind === "list" ? listItems[OV.i] : OV.kind === "surprise" ? OV.it : null;
     if (!it) return false;
-    R.sheet(it);
+    var first = OV.kind === "list" && OV.i > 0 ? [{ id: "first", label: tx("list_first"), run: function () { R.listToFront(it); } }] : [];
+    R.sheet(it, first);
     return true;
+  };
+  R.listToFront = function (it) {
+    listItems = L.listFirst(listItems, it);
+    C.keep(LIST_KEY, listItems);
+    if (OV && OV.kind === "list") { OV.i = 0; drawList(); }
+    C.toast(tx("moved_first", { title: it.title }));
   };
   // a key from a physical keyboard or the TV's own: letters and digits type, Backspace deletes
   R.key = function (e) {

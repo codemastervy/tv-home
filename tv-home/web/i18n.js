@@ -52,6 +52,7 @@
     r_space: "Space", r_delete: "Delete", r_ask: "Ask Gemini", r_ask_q: "Ask Gemini: {q}", r_search: "Search", r_type_hint: "Type a title, or pick a genre",
     r_on_apps: "On your apps", r_results: "Results", r_searching: "Searching...", r_no_results: "Nothing found on your apps", r_no_platforms: "No streaming apps found on this TV",
     r_my_list: "My List", r_n_titles: "{n} titles", r_n_title: "{n} title", r_list_empty: "Nothing here yet. Add titles from the banner, a card or Search.", r_list_hint: "OK opens it. Hold OK for more.",
+    r_list_first: "Move to the front", r_moved_first: "{title} is now first in My List",
     r_surprise: "Surprise me", r_nothing_to_pick: "Nothing to pick from yet.", r_another: "Another one", r_surprise_q: "Want to watch it on {app}?",
     r_remove_cw: "Remove from Continue watching",
     r_head: "What's on", r_sub: "Rows come from what your apps publish to this TV, and from TMDB if you switch it on. Only apps you have.",

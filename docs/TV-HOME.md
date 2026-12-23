@@ -30,9 +30,9 @@ and "keep watching" stay put.
 
 | Night | Golden hour | Waterline |
 |---|---|---|
-| ![Night](screens/home-night.jpg) | ![Golden hour](screens/home-golden.jpg) | ![Waterline](screens/home-water.jpg) |
+| ![Night](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-night.jpg) | ![Golden hour](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-golden.jpg) | ![Waterline](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-water.jpg) |
 | **Fog** | **Dawn** | **Classic** (`?theme=classic`) |
-| ![Fog](screens/home-fog.jpg) | ![Dawn](screens/home-dawn.jpg) | ![Classic](screens/home-classic.jpg) |
+| ![Fog](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-fog.jpg) | ![Dawn](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-dawn.jpg) | ![Classic](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-classic.jpg) |
 
 Shown with sample shows and sample people. On your TV, "keep watching" fills from what you
 actually watch: per TV and per person (with options B and C), up to 10 shows, newest first.
@@ -55,7 +55,7 @@ named one). Under the shelf sit only the apps you allow, if any. There is no Mor
 tile, no app store, no other people's Keep watching, and the phone remote's Ask is off for that
 profile.
 
-![Kids mode on the TV](screens/kids-home.jpg)
+![Kids mode on the TV](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/kids-home.jpg)
 
 ### The parent PIN
 
@@ -63,7 +63,7 @@ profile.
 pad you work with the arrows and OK, or the number keys. Each digit shows as a dot. The right PIN
 moves the TV to the first grown up's profile; to go back, pick the child's name.
 
-![The parent PIN](screens/kids-pin.jpg)
+![The parent PIN](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/kids-pin.jpg)
 
 ### Setting it up
 
@@ -92,7 +92,7 @@ couch-tv back on Android TV and Google TV. The PIN keeps a child at the TV out; 
 against someone with a computer on your Wi-Fi.
 
 On an Apple TV it is in Couch TV, with the bridge, and Apple's own TV button still opens Apple's
-home, so pair it with Apple's Restrictions: [APPLE-TV.md](APPLE-TV.md#kids-mode) has the steps. Not
+home, so pair it with Apple's Restrictions: [APPLE-TV.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md#kids-mode) has the steps. Not
 on the Roku channel yet.
 
 Every setting and the full list of limits: [CONFIG.md](CONFIG.md#kids-mode).
@@ -106,9 +106,9 @@ the gear, **Settings** (just before More apps). OK opens a small menu:
 - **TV settings** is Android's own (Wi-Fi, picture, sound).
 
 The remote's own gear or Settings button opens the same menu
-([REMOTES.md](REMOTES.md#the-gear-button)).
+([REMOTES.md](https://github.com/Seagey/couch-tv/blob/main/docs/REMOTES.md#the-gear-button)).
 
-![Home settings on the TV](screens/home-settings.jpg)
+![Home settings on the TV](https://raw.githubusercontent.com/Seagey/couch-tv/main/docs/screens/home-settings.jpg)
 
 ### Moving around
 
