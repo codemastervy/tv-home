@@ -64,6 +64,24 @@ class Setup(unittest.TestCase):
         self.assertEqual(p2.returncode, 1)
         self.assertEqual(open(out).read(), before)
 
+    def test_changing_keeps_what_was_not_asked(self):
+        p, out = run([""] * 12)
+        c = json.load(open(out))
+        c["home"]["dock_size"] = 7
+        c["home_assistant"] = {"url": "http://homeassistant.local:8123"}
+        c["tmdb"] = {"enabled": True, "api_key": KEY, "region": "NZ"}
+        json.dump(c, open(out, "w"))
+        p2 = subprocess.run([sys.executable, "-I", os.path.join(ROOT, "setup.py"), "--out", out],
+                            input="\n".join(["yes", "no", "netflix", "no"] + [""] * 9) + "\n", capture_output=True, text=True, timeout=30)
+        self.assertEqual(p2.returncode, 0, p2.stdout + p2.stderr)
+        n = json.load(open(out))
+        self.assertEqual((n["home"]["dock_size"], n["home"]["wallpaper"], n["home"]["platform_rows"]), (7, False, {"netflix": False}))
+        self.assertEqual(n["home_assistant"], c["home_assistant"])
+        self.assertEqual((n["tmdb"]["enabled"], n["tmdb"]["api_key"]), (False, KEY))
+        if os.name == "posix":
+            self.assertEqual(os.stat(out).st_mode & 0o077, 0, "it can hold keys")
+        self.assertEqual(os.listdir(os.path.dirname(out)), ["config.json"])
+
 
 if __name__ == "__main__":
     unittest.main()

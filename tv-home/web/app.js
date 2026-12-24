@@ -55,7 +55,10 @@
   // Settings from the bridge's config.json (served as config.js, and saved with the offline copy),
   // read in readConfig() once the page starts (mock.js fills them in for previews). See docs/CONFIG.md.
   var CFG = {}, HOME = {}, TVCFG = {}, QUICK = [];
-  var WXCFG = { lat: -33.8688, lon: 151.2093, place: "Sydney", timezone: "Australia/Sydney" };
+  // No place until someone sets one: no weather is asked for, and the clock and quiet hours follow the TV.
+  var WX_DEFAULT = { lat: null, lon: null, place: "", timezone: "auto" };
+  var WXCFG = WX_DEFAULT;
+  function hasPlace() { return !!WXCFG && WXCFG.lat != null && WXCFG.lon != null && isFinite(WXCFG.lat) && isFinite(WXCFG.lon); }
   var QUICK_ALL = ["search", "mylist", "surprise", "gemini", "settings", "sleep", "picture", "look", "soundscape", "screen_off", "headphones", "input", "bluetooth", "network", "tvsettings", "screensaver", "extend"];
   // The most personal photos this TV keeps (also MAX_PHOTOS in bridge/server.py and MainActivity.kt).
   var MAX_PHOTOS = 50;
@@ -1108,7 +1111,8 @@
   // The bridge's reading for the place in config.json, or straight from Open-Meteo with no bridge
   // or when Home settings chose another place. Hidden when Home settings switched the weather off.
   function refreshWeather() {
-    if (!NIGHT || !WX_SHOW) {
+    if (!NIGHT || !WX_SHOW || !hasPlace()) {
+      if (!hasPlace() && data.weather) { data.weather = null; clock(); }
       updateAmbientWeather();
       return Promise.resolve();
     }
@@ -3510,7 +3514,6 @@
   var SET = { col: "secs", sec: 0, ri: 0, keyFocus: null, sub: null, lift: null, confirm: null, dirty: false, typing: null,
     msg: "", geo: { q: "", list: null, busy: false, err: false } };
   var REPO_URL = "github.com/Seagey/couch-tv";
-  var WX_DEFAULT = { lat: -33.8688, lon: 151.2093, place: "Sydney", timezone: "Australia/Sydney" };
   var pushTimer = null;
 
   function loadSettings() {
@@ -3648,10 +3651,15 @@
       rows.push({ kind: "check", key: "r:p:" + p.id, label: t("r_whats_on", { app: p.name }), checked: on,
         act: function () { var m = Object.assign({}, ST.platform_rows || c.home.platform_rows); m[p.id] = !on; ST.platform_rows = m; saveSettings(); } });
     });
+    var hid = Reco.hiddenCount();
+    if (hid) rows.push({ kind: "action", key: "r:unhide", label: t("r_unhide"), sub: t(hid === 1 ? "r_unhide_one" : "r_unhide_n", { n: hid }),
+      act: function () { Reco.unhideAll(); } });
     rows.push(head(t("r_tmdb")));
     var keyed = !!c.tmdb.api_key;
     rows.push({ kind: "check", key: "r:tmdb", label: t("r_tmdb_use"), sub: keyed ? t("r_tmdb_key_set", { region: c.tmdb.region }) : t("r_tmdb_no_key"), checked: c.tmdb.enabled && keyed,
       act: function () { ST.tmdb_enabled = !(c.tmdb.enabled && keyed); saveSettings(); } });
+    var bad = c.tmdb.enabled && keyed ? window.Sources.tmdbProblem() : "";
+    if (bad) rows.push(info("r:tmdb-bad", t(bad === "key" ? "r_tmdb_bad_key" : "r_tmdb_no_net")));
     rows.push(info("r:attr", t("r_tmdb_attr")));
     return rows;
   }
@@ -3692,7 +3700,7 @@
         delete ST.place;
         WXCFG = CFG.weather || WX_DEFAULT;
         saveSettings();
-        SET.msg = t("loc_set", { place: WXCFG.place || "" });
+        SET.msg = hasPlace() ? t("loc_set", { place: WXCFG.place || "" }) : t("loc_unset");
       } });
     }
     rows.push(info("loc-note", t("loc_note")));
@@ -3775,7 +3783,7 @@
 
   // ---- weather ----
   function weatherRows() {
-    return [
+    return (hasPlace() ? [] : [info("wx-place", t("loc_now"), t("loc_unset"))]).concat([
       { kind: "toggle", key: "wx-show", label: t("wx_show"), value: WX_SHOW ? t("on") : t("off"), act: function () {
         WX_SHOW = !WX_SHOW; ST.wx_show = WX_SHOW; saveSettings();
         if (WX_SHOW) refreshWeather();
@@ -3798,7 +3806,7 @@
       } },
       info("wx-provider", t("wx_provider"), "Open-Meteo", t("wx_provider_note")),
       info("wx-night", t("wx_night_only"))
-    ];
+    ]);
   }
 
   // ---- look, scenes and the household's own photos ----
@@ -5027,6 +5035,7 @@
       st: function () { return ST; }, keep: keep, kept: kept,
       is24: function () { return CLOCK24; }, locale: function () { return window.I18N ? window.I18N.locale() : "en-NZ"; },
       packages: function () { return shownApps().filter(function (a) { return a.kind === "app"; }).map(function (a) { return a.package; }); },
+      apps: function () { return shownApps().filter(function (a) { return a.kind === "app"; }).map(function (a) { return { pkg: a.package, name: a.name }; }); },
       shows: function () { return data.shows; },
       zone: function () { return zone; }, setZone: function (z) { zone = z; }, repaint: function () { paintFocus(); },
       iconUrl: iconUrl, launch: function (pkg) { return !!(TV && TV.launch && TV.launch(pkg)); }, toast: toast

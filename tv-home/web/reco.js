@@ -8,7 +8,7 @@
   var R = { hi: 0, xr: 0, xi: 0 };
   var cfg = null, plats = [], pub = [], rows = [], listItems = [], hero = null, heroKey = "", prevZone = "grid";
   var OV = null;   // the open overlay: {kind: "search"|"list"|"surprise"|"sheet", ...}
-  var LIST_KEY = "tvhome.mylist", seq = 0, lastPick = "";
+  var LIST_KEY = "tvhome.mylist", HIDE_KEY = "tvhome.hidden", hidden = [], searchTimer = 0, seq = 0, lastPick = "";
   var KEYS = "abcdefghijklmnopqrstuvwxyz0123456789".split("");
   var KB_COLS = 8;
 
@@ -22,6 +22,11 @@
   R.gemini = function () { return R.cfg().home.gemini; };
   R.platforms = function () { return plats; };
 
+  /** The platform an app is shown as: one of yours (any app that publishes titles), else the fixed list. */
+  function platOf(pkg) {
+    for (var i = 0; i < plats.length; i++) if (plats[i].pkg === pkg) return plats[i];
+    return L.platformOfPkg(pkg || "");
+  }
   function sorted(list) {
     var order = C.packages();
     return list.slice().sort(function (a, b) { return order.indexOf(a.pkg) - order.indexOf(b.pkg); });
@@ -32,7 +37,10 @@
   R.init = function (c) {
     C = c;
     var saved = C.kept(LIST_KEY);
-    listItems = Array.isArray(saved) ? saved : [];
+    listItems = Array.isArray(saved) ? saved.filter(function (x) { return x && x.title; }) : [];
+    var hid = C.kept(HIDE_KEY);
+    hidden = Array.isArray(hid) ? hid.filter(function (x) { return typeof x === "string"; }) : [];
+    if (S.setLocale) S.setLocale(C.locale());
     R.apply();
     R.tick();
     setInterval(R.tick, 15000);
@@ -57,9 +65,9 @@
   // ---------------------------------------------------------------- data
   function shows() {   // Continue watching, as items
     return (C.shows() || []).map(function (it) {
-      var pkg = it.app && it.app["package"], p = L.platformOfPkg(pkg || "");
+      var pkg = it.app && it.app["package"], p = platOf(pkg || "");
       var ep = it.season && it.episode ? "S" + it.season + " E" + it.episode : (it.episode_title || "");
-      return { title: it.title, sub: ep, art: it.backdrop || it.poster || "", pkg: pkg, platform: p ? p.id : "", wn: it.id, genres: it.genres || [], source: "watchnext" };
+      return { title: it.title, sub: ep, art: it.backdrop || it.poster || "", pkg: pkg, platform: p ? p.id : pkg || "", wn: it.id, genres: it.genres || [], source: "watchnext" };
     });
   }
   function pool() {
@@ -68,14 +76,20 @@
     all = all.concat(pub);
     if (cfg && cfg.demo && root.DEMO) all = all.concat(root.DEMO.catalog);
     var ids = plats.map(function (p) { return p.id; });
-    return L.dedupe(all.filter(function (x) { return !x.platform || ids.indexOf(x.platform) >= 0; }));
+    // only your apps: what a store or a switched-off app publishes never reaches Search or Surprise me
+    return L.visible(L.dedupe(all.filter(function (x) { return ids.indexOf(x.platform) >= 0; })), hidden);
+  }
+  // installed apps that publish titles, by the name on their tile
+  function publishers(items) {
+    var names = {}, out = [];
+    (C.apps ? C.apps() : []).forEach(function (a) { names[a.pkg] = a.name; });
+    items.forEach(function (x) { if (names[x.pkg] && !out.some(function (o) { return o.pkg === x.pkg; })) out.push({ pkg: x.pkg, name: names[x.pkg] }); });
+    return out;
   }
   R.refresh = function () {
     cfg = R.cfg();
-    var mine = L.configured(cfg, C.packages());
-    plats = sorted(mine);
-    var p = S.published();
-    pub = cfg.demo ? [] : p.items;
+    pub = cfg.demo ? [] : S.published().items;
+    plats = sorted(L.configured(cfg, C.packages(), publishers(pub)));
     var taste = L.taste(listItems.concat(shows()), 2);
     var my = ++seq;
     var jobs = plats.filter(function (x) { return L.rowOn(cfg, x); }).map(function (x) {
@@ -83,11 +97,25 @@
     });
     return Promise.all(jobs).then(function (list) {
       if (my !== seq) return;
-      rows = list.filter(function (r) { return r.items.length; });
-      R.renderRows();
+      setRows(list);
       C.repaint();
     });
   };
+
+  // New rows, with the focus kept on the title it was on (a refresh comes every few minutes, and an app
+  // can publish fewer titles than before). With no rows left the focus goes back to the apps.
+  function setRows(list) {
+    var on = C.zone() === "xrow" ? R.current() : null, onRow = on && rows[R.xr] ? rows[R.xr].p.id : "";
+    rows = list.map(function (r) { return { p: r.p, items: L.visible(r.items, hidden) }; }).filter(function (r) { return r.items.length; });
+    if (on) {
+      rows.forEach(function (r, i) {
+        if (r.p.id !== onRow) return;
+        R.xr = i;
+        r.items.forEach(function (it, j) { if (L.keyOf(it) === L.keyOf(on)) R.xi = j; });
+      });
+    }
+    R.renderRows();
+  }
 
   // ---------------------------------------------------------------- hero
   function itemKey(it) { return it ? L.keyOf(it) + "|" + (it.source || "") : ""; }
@@ -99,7 +127,7 @@
     if (!el) return;
     el.classList.toggle("none", !it && R.wallpaper());
     if (!it) { el.innerHTML = '<div class="rh-body"><h1 class="rh-title">' + esc(tx("hero_empty")) + '</h1><p class="rh-sub">' + esc(tx("hero_empty_sub")) + "</p></div>"; return; }
-    var p = app || L.platformOfPkg(it.pkg || ""), icon = it.pkg ? C.iconUrl(it.pkg) : null;
+    var p = app || platOf(it.pkg || ""), icon = it.pkg ? C.iconUrl(it.pkg) : null;
     var isApp = it.source === "app", inList = L.listHas(listItems, it);
     el.style.setProperty("--art", it.art ? 'url("' + String(it.art).replace(/["\\\n]/g, encodeURIComponent) + '")' : "none");
     el.classList.toggle("has-art", !!it.art);
@@ -115,13 +143,13 @@
     setHero(first, rows.length ? rows[0].p : null);
   };
   R.heroApp = function (pkg, name) {
-    var p = L.platformOfPkg(pkg || "");
+    var p = platOf(pkg || "");
     if (!p) return R.heroDefault();
     var r = rowOf(p.id);
     if (r) return setHero(r.items[0], p);
     setHero({ title: name || p.name, sub: tx("nothing_yet", { app: name || p.name }), pkg: pkg, platform: p.id, source: "app", art: "" }, p);
   };
-  R.heroItem = function (it) { if (it) setHero(it, L.platformOfPkg(it.pkg || "")); else R.heroDefault(); };
+  R.heroItem = function (it) { if (it) setHero(it, platOf(it.pkg || "")); else R.heroDefault(); };
   R.heroReset = function () { R.hi = 0; };
   function heroBtns() { var o = [$("rh-open"), $("rh-list")]; return o.filter(Boolean); }
   R.heroStep = function (d) { R.hi = Math.max(0, Math.min(heroBtns().length - 1, R.hi + d)); };
@@ -133,7 +161,7 @@
 
   // ---------------------------------------------------------------- cards and rows
   function cardHTML(it, cls) {
-    var p = L.platformOfPkg(it.pkg || ""), icon = it.pkg ? C.iconUrl(it.pkg) : null;
+    var p = platOf(it.pkg || ""), icon = it.pkg ? C.iconUrl(it.pkg) : null;
     var name = p ? p.name : (it.appName || "");
     var tag = it.avail === "rent" || it.avail === "buy" ? '<span class="xtag">' + esc(tx("avail_" + it.avail)) + "</span>" : "";
     var star = L.listHas(listItems, it) ? '<span class="xmark" title="' + esc(tx("in_list")) + '">' + C.icon("list") + "</span>" : "";
@@ -143,6 +171,9 @@
       (it.sub ? "<i>" + esc(it.sub) + "</i>" : "") + "</div>" + star + "</div>";
   }
   R.renderRows = function () {
+    if (R.xr >= rows.length) R.xr = Math.max(0, rows.length - 1);
+    R.xi = rows.length ? Math.max(0, Math.min(rows[R.xr].items.length - 1, R.xi)) : 0;
+    if (!rows.length && C.zone() === "xrow") C.setZone("grid");
     var box = $("reco-rows");
     if (!box) return;
     box.innerHTML = rows.map(function (r) {
@@ -154,7 +185,6 @@
       r.cards = Array.prototype.slice.call(r.el.querySelectorAll(".xcard"));
       r.track = r.el.querySelector(".shelf-track");
     });
-    if (R.xr >= rows.length) R.xr = Math.max(0, rows.length - 1);
     R.layout();
   };
   R.rowCount = function () { return rows.length; };
@@ -180,6 +210,7 @@
   // up and down, left and right in the rows; returns "up" when the focus leaves through the top
   R.rowMove = function (dx, dy) {
     var r = rows[R.xr];
+    if (!r) return dy < 0 ? "up" : "";
     if (dx) { R.xi = Math.max(0, Math.min(r.items.length - 1, R.xi + dx)); return ""; }
     if (dy < 0) { if (R.xr === 0) return "up"; var x = centreOf(); R.xr--; R.xi = nearest(rows[R.xr], x); }
     else if (dy > 0 && R.xr < rows.length - 1) { var x2 = centreOf(); R.xr++; R.xi = nearest(rows[R.xr], x2); }
@@ -187,7 +218,19 @@
   };
   R.currentEl = function () { var r = rows[R.xr]; return r ? r.cards[R.xi] || null : null; };
   R.openCurrent = function () { var it = R.current(); if (it) R.open(it); };
-  R.holdRow = function () { var it = R.current(); if (!it) return false; R.sheet(it); return true; };
+  R.holdRow = function () { var it = R.current(); if (!it) return false; R.sheet(it, hideOpt(it)); return true; };
+  function hideOpt(it) { return [{ id: "hide", label: tx("hide"), run: function () { R.hide(it); } }]; }
+  // "Not interested": the title leaves the rows, Search and Surprise me on this TV. The app is never told.
+  R.hide = function (it) {
+    hidden = L.hiddenAdd(hidden, it);
+    C.keep(HIDE_KEY, hidden);
+    if (hero && L.keyOf(hero) === L.keyOf(it)) heroKey = "";
+    C.toast(tx("hidden", { title: it.title }));
+    setRows(rows);
+    if (OV && OV.kind === "search") runSearch();
+  };
+  R.hiddenCount = function () { return hidden.length; };
+  R.unhideAll = function () { hidden = []; C.keep(HIDE_KEY, hidden); R.refresh(); };
   R.xrowHero = function () { var it = R.current(); if (it) R.heroItem(it); };
   R.clear = function () {
     rows.forEach(function (r) { (r.cards || []).forEach(function (el) { el.classList.remove("focus"); }); });
@@ -237,11 +280,16 @@
   R.open = function (it) {
     var TV = C.TV;
     try {
-      if (it.pid != null && TV && TV.openPublished && TV.openPublished(String(it.pid))) return;
+      if (it.pid != null && TV && TV.openPublished) {
+        if (TV.openPublished(String(it.pid))) return;
+        // the app has published its titles afresh since this one was kept (My List): find it again
+        var k = L.keyOf(it), now = S.published().items.filter(function (x) { return L.keyOf(x) === k; })[0];
+        if (now && TV.openPublished(String(now.pid))) return;
+      }
       if (it.wn != null && TV && TV.openWatchNext && TV.openWatchNext(String(it.wn))) return;
     } catch (e) {}
     if (it.pkg && C.launch(it.pkg)) {
-      if (it.source === "tmdb" || it.source === "demo") C.toast(tx("opening_search", { app: (L.platformOfPkg(it.pkg) || {}).name || "", title: it.title }));
+      if (it.source !== "app") C.toast(tx("opening_search", { app: (platOf(it.pkg) || {}).name || "", title: it.title }));
       return;
     }
     C.toast(tx("cant_open"));
@@ -253,7 +301,7 @@
     var had = L.listHas(listItems, it);
     C.toast(tx(had ? "added" : "removed", { title: it.title }));
     R.renderRows();
-    if (hero && L.keyOf(hero) === L.keyOf(it)) setHero(hero, L.platformOfPkg(hero.pkg || ""));
+    if (hero && L.keyOf(hero) === L.keyOf(it)) setHero(hero, platOf(hero.pkg || ""));
     // Genres of a title the platform did not describe (taste): one cached lookup, only with TMDB on
     if (had && !(it.genres || []).length) S.genresOf(cfg, it.title).then(function (g) {
       if (!g.length) return;
@@ -287,7 +335,7 @@
     el.className = "reco-ov";
     el.innerHTML = "";
     document.documentElement.classList.remove("reco-open", "reco-full");
-    C.setZone(prevZone);
+    C.setZone(prevZone === "xrow" && !rows.length ? "grid" : prevZone);
     C.repaint();
   }
   R.isOpen = function () { return !!OV; };
@@ -340,20 +388,35 @@
     runSearch();
     draw();
   };
+  // What this TV knows without asking anyone: your apps by name, Continue watching, My List, then what
+  // the apps publish.
+  function ownResults(q, genres, p) {
+    var apps = q && !genres.length && C.apps ? C.apps().map(function (a) { return { title: a.name, sub: tx("app"), art: "", pkg: a.pkg, platform: a.pkg, source: "app" }; }) : [];
+    return L.match(apps, q, []).concat(L.dedupe(L.match(L.visible(shows().concat(listItems), hidden).concat(p), q, genres)));
+  }
   function runSearch() {
     var o = OV; if (!o || o.kind !== "search") return;
-    var my = ++o.ticket || (o.ticket = 1); o.ticket = my;
+    clearTimeout(searchTimer);
+    var my = o.ticket = (o.ticket || 0) + 1;
     var chip = o.chip != null ? chipList().filter(function (c) { return c.id === o.chip; })[0] : null;
     var genres = chip ? chip.genres : [];
     var p = pool();
     if (!o.q && !genres.length) {   // nothing typed: what is on your apps, by your taste
       o.res = L.rank(p, L.taste(listItems.concat(shows()), 2)).slice(0, 12); o.heading = "on_apps"; o.busy = false; return;
     }
-    o.heading = "results"; o.busy = true;
-    S.search(cfg, plats, o.q, genres, { pool: p }).then(function (res) {
-      if (!OV || OV.kind !== "search" || OV.ticket !== my) return;
-      OV.res = res; OV.busy = false; OV.r = 0; draw();
-    });
+    var own = ownResults(o.q, genres, p);
+    o.heading = "results"; o.res = own; o.r = 0; o.busy = false;
+    if (cfg.demo || !L.tmdbActive(cfg) || (o.q && o.q.trim().length < 2)) return;
+    // TMDB, when it is on: asked once the typing pauses, not for every letter (one search is up to 11 requests)
+    o.busy = true;
+    searchTimer = setTimeout(function () {
+      S.search(cfg, plats, o.q, genres, { pool: [] }).then(function (res) {
+        if (o.ticket !== my) return;
+        var at = o.r;
+        o.res = L.dedupe(own.concat(L.visible(res, hidden))); o.busy = false; o.r = at;
+        if (OV === o) draw();
+      });
+    }, o.q ? 400 : 0);
   }
   function drawSearch() {
     var o = OV, el = ov(), chips = chipList();
@@ -450,7 +513,7 @@
   function drawSurprise() {
     var o = OV, el = ov(), it = o.it;
     if (!it) { el.innerHTML = '<div class="r-surprise"><h1>' + esc(tx("surprise")) + '</h1><p class="r-none">' + esc(tx("nothing_to_pick")) + "</p></div>"; return; }
-    var p = L.platformOfPkg(it.pkg || ""), inList = L.listHas(listItems, it);
+    var p = platOf(it.pkg || ""), inList = L.listHas(listItems, it);
     var b = [tx("open"), tx("another"), tx(inList ? "in_list" : "add_list")];
     el.innerHTML = '<div class="r-surprise"><div class="r-sc"><div class="r-sart">' + (it.art ? '<img src="' + esc(it.art) + '" alt="">' : "") + '</div><div class="r-sbody">' +
       '<div class="rh-app">' + esc(p ? p.name : "") + (it.avail === "rent" || it.avail === "buy" ? "<em>" + esc(tx("avail_" + it.avail)) + "</em>" : "") + "</div>" +
@@ -485,7 +548,8 @@
     if (!OV) return false;
     var it = OV.kind === "search" && OV.pane === "res" ? OV.res[OV.r] : OV.kind === "list" ? listItems[OV.i] : OV.kind === "surprise" ? OV.it : null;
     if (!it) return false;
-    R.sheet(it);
+    if (it.source === "app") { R.open(it); return true; }   // an app found by name: nothing to list or hide
+    R.sheet(it, OV.kind === "search" ? hideOpt(it) : []);
     return true;
   };
   // a key from a physical keyboard or the TV's own: letters and digits type, Backspace deletes

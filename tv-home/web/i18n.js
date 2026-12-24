@@ -49,6 +49,8 @@
     r_remove_list: "Remove from My List", r_close: "Close", r_nothing_yet: "Nothing from {app} yet",
     r_whats_on: "What's on {app}", r_opening_search: "Opening {app}. Look for {title} there.", r_cant_open: "Could not open that",
     r_added: "Added {title} to My List", r_removed: "Removed {title} from My List", r_no_assistant: "This TV has no assistant to hand that to",
+    r_hide: "Not interested", r_hidden: "{title} will not be shown again", r_unhide: "Show hidden titles again", r_unhide_one: "1 title is hidden with Not interested",
+    r_unhide_n: "{n} titles are hidden with Not interested", r_app: "App", r_tmdb_bad_key: "TMDB did not accept the key. Check tmdb.api_key in config.json.", r_tmdb_no_net: "TMDB did not answer the last time it was asked.",
     r_space: "Space", r_delete: "Delete", r_ask: "Ask Gemini", r_ask_q: "Ask Gemini: {q}", r_search: "Search", r_type_hint: "Type a title, or pick a genre",
     r_on_apps: "On your apps", r_results: "Results", r_searching: "Searching...", r_no_results: "Nothing found on your apps", r_no_platforms: "No streaming apps found on this TV",
     r_my_list: "My List", r_n_titles: "{n} titles", r_n_title: "{n} title", r_list_empty: "Nothing here yet. Add titles from the banner, a card or Search.", r_list_hint: "OK opens it. Hold OK for more.",

@@ -186,18 +186,48 @@ def build():
     return cfg
 
 
+def merged(old, new):
+    """The answers over an existing config: everything these questions do not ask about (the dock's size,
+    hidden apps, a home_assistant section, ...) stays. A place left blank means no weather, as asked."""
+    out = {k: v for k, v in old.items() if k != "weather"}
+    out.update({k: v for k, v in new.items() if k not in ("home", "tmdb")})
+    for k in ("home", "tmdb"):
+        was = old.get(k) if isinstance(old.get(k), dict) else {}
+        out[k] = {**was, **new[k]}
+    # "I will add the key later" does not take away the one that is there
+    if not new["tmdb"]["api_key"] and isinstance(old.get("tmdb"), dict) and old["tmdb"].get("api_key"):
+        out["tmdb"]["api_key"] = old["tmdb"]["api_key"]
+    return out
+
+
+def read_old(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+        return old if isinstance(old, dict) else {}
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        print(f"\n{path} could not be read as JSON, so nothing is kept from it.")
+        return {}
+
+
 def main(argv):
     out = "config.json"
     if "--out" in argv:
         out = argv[argv.index("--out") + 1]
     if os.path.exists(out) and "--force" not in argv:
-        if ask(f"{out} already exists. Overwrite? (yes/no)", "no").lower() != "yes":
+        if not yes(f"{out} already exists. Change it? Settings these questions do not cover are kept", "no"):
             print("Left it alone.")
             return 1
-    cfg = build()
-    with open(out, "w") as f:
-        json.dump(cfg, f, indent=2)
+    cfg = merged(read_old(out), build())
+    # written beside it first, so a full disk or Ctrl-C never leaves half a file; readable only by you (it can hold keys)
+    tmp = out + ".new"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
         f.write("\n")
+    os.replace(tmp, out)
     print(f"\nWrote {out} (git-ignored). Next: CONFIG={out} sh scripts/build-apk.sh, then see SETUP.md.")
     return 0
 

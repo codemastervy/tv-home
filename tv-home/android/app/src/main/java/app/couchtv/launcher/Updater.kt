@@ -74,20 +74,7 @@ object Updater {
     private fun repo(): String? = BuildConfig.UPDATE_REPO.takeIf { REPO.matches(it) }
     private fun current(): String = BuildConfig.VERSION_NAME
 
-    /** True when version a is newer than b ("v0.4" > "0.3", "0.10" > "0.9"). */
-    fun newer(a: String, b: String): Boolean {
-        val x = parts(a)
-        val y = parts(b)
-        for (i in 0 until maxOf(x.size, y.size)) {
-            val p = x.getOrElse(i) { 0 }
-            val q = y.getOrElse(i) { 0 }
-            if (p != q) return p > q
-        }
-        return false
-    }
-
-    private fun parts(v: String) = v.trim().removePrefix("v").split('.', '-', '+')
-        .map { s -> s.takeWhile { it.isDigit() }.toIntOrNull() ?: 0 }
+    private fun newer(a: String, b: String) = Rules.newer(a, b)
 
     /** Everything the page shows in Home settings, Updates. */
     fun state(ctx: Context): String {
@@ -315,7 +302,7 @@ object Updater {
     /** "" when the file may go to Android's installer, else why not ("bad", "other_key", "not_newer"). */
     private fun verify(ctx: Context, file: File, digest: String, size: Long): String {
         if (size > 0 && file.length() != size) return "bad"
-        if (digest.isNotEmpty() && sha256(file) != digest) return "bad"
+        if (digest.isEmpty() || sha256(file) != digest) return "bad"   // no checksum to go by: not installed
         val pm = ctx.packageManager
         val mine = pm.getPackageInfo(ctx.packageName, PackageManager.GET_SIGNING_CERTIFICATES)
         val theirs = pm.getPackageArchiveInfo(file.path, PackageManager.GET_SIGNING_CERTIFICATES) ?: return "bad"

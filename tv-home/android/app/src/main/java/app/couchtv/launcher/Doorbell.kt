@@ -51,6 +51,7 @@ object Doorbell {
 
     private val main = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor()
+    private val pictures = Executors.newSingleThreadExecutor()   // apart from io, so a slow camera never delays seeing a ring
     private var app: Context? = null
     private var watching = false    // the screen on/off receiver is registered
     private var looping = false
@@ -144,17 +145,20 @@ object Doorbell {
 
     private val timeUp = Runnable { hide() }
 
+    private var fetching = false   // a picture is on its way: a slow camera never gets a queue of requests
     private val refresh = object : Runnable {
         override fun run() {
             val c = app ?: return
             val img = picture ?: return
             val s = HomeAssistant.settings(c) ?: return
-            val width = img.width.coerceAtLeast(320)
-            io.execute {
-                val bmp = HomeAssistant.snapshot(s, width)
-                main.post { if (bmp != null && picture === img) img.setImageBitmap(bmp) }
-            }
             main.postDelayed(this, PICTURE_MS)
+            if (fetching) return
+            fetching = true
+            val width = img.width.coerceAtLeast(320)
+            pictures.execute {
+                val bmp = HomeAssistant.snapshot(s, width)
+                main.post { fetching = false; if (bmp != null && picture === img) img.setImageBitmap(bmp) }
+            }
         }
     }
 

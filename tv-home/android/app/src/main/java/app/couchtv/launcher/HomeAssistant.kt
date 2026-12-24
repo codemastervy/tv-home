@@ -106,7 +106,8 @@ object HomeAssistant {
     private fun cleanBase(u: String): String? = try {
         val url = URL(u.trim())
         if ((url.protocol != "http" && url.protocol != "https") || url.host.isNullOrEmpty() ||
-            url.userInfo != null || url.query != null || url.ref != null) null
+            url.userInfo != null || url.query != null || url.ref != null ||
+            (url.protocol == "http" && !Rules.isHomeHost(url.host))) null   // the token never crosses the internet unencrypted
         else url.protocol + "://" + url.host + (if (url.port > 0) ":" + url.port else "") + url.path.trimEnd('/')
     } catch (e: Exception) { null }
 

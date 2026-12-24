@@ -13,13 +13,23 @@ async def st(p):
     return json.loads(await p.state())
 
 
+async def hold_ok(p):
+    await p.ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}));1")
+    await asyncio.sleep(0.9)
+    await p.ev("document.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',keyCode:13,bubbles:true}));1")
+    await asyncio.sleep(0.5)
+
+
 async def boot(settings=None):
     start()
     async with Page() as p:
         if settings:
             await set_settings(p, settings)
     time.sleep(1)
-    key(D, 0.5); key(OK, 0.8)   # "Not now" on the make-this-your-home question
+    async with Page() as p:   # "Not now" on the make-this-your-home question, on a TV that asks it (Google TV does not)
+        asked = (await st(p))["zone"] == "updask"
+    if asked:
+        key(D, 0.5); key(OK, 0.8)
 
 
 async def walk(p):
@@ -65,10 +75,7 @@ async def main():
         for k in [U, U, L, L, L, L]: key(k, 0.4)
         key(OK, 0.7)
         assert (await st(p))["overlay"] == "list"
-        await p.ev("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}));1")
-        await asyncio.sleep(0.9)
-        await p.ev("document.dispatchEvent(new KeyboardEvent('keyup',{key:'Enter',keyCode:13,bubbles:true}));1")
-        time.sleep(0.5)
+        await hold_ok(p)
         assert (await st(p))["overlay"] == "sheet"
         key(D, 0.4); key(OK, 0.6)
         s = await st(p)
@@ -98,6 +105,36 @@ async def main():
         assert s["results"] and "Second Wind" in s["results"] and "Last Train North" not in s["results"], s["results"]
         print("genre chip: ok")
         key(BACK, 0.6)
+    # ---- Not interested on a row, kept over a restart; an app found by name; settings only from a computer
+    await boot()
+    async with Page() as p:
+        for _ in range(2): key(D, 0.5)
+        s = await st(p)
+        assert s["zone"] == "xrow" and s["rows"][0]["n"] == 6, s
+        first = s["rows"][0]["first"]
+        await hold_ok(p)
+        assert (await st(p))["overlay"] == "sheet"
+        key(D, 0.4); key(D, 0.4); key(OK, 0.7)
+        s = await st(p)
+        assert s["rows"][0]["n"] == 5 and s["rows"][0]["first"] != first and s["zone"] == "xrow", s
+        assert await p.ev("window.COUCH_CONFIG.demo") is True
+    # an app that claims to be someone it is not is not listened to ("e30=" is {})
+    adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity", "--es", "android.intent.extra.REFERRER_NAME", "android-app://com.android.shell", "--es", "config_b64", "e30=")
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "am", "start", "-n", f"{PKG}/.MainActivity")
+    time.sleep(9)
+    async with Page() as p:
+        s = await st(p)
+        assert await p.ev("window.COUCH_CONFIG.demo") is True, "settings from another app were taken"
+        assert s["rows"][0]["n"] == 5, "Not interested did not last"
+        for k in [U, U]: key(k, 0.4)
+        await p.ev("Reco.openSearch();1")
+        for ch in "disn":
+            await p.ev(f"document.dispatchEvent(new KeyboardEvent('keydown',{{key:'{ch}',bubbles:true}}));1")
+        time.sleep(0.4)
+        s = await st(p)
+        assert s["results"][0] == "Disney+", s["results"]
+        print("not interested, app search, settings from others refused: ok")
     # ---- wallpaper off: same walk, only the hero differs
     await boot(SET_NO_WALL)
     async with Page() as p:

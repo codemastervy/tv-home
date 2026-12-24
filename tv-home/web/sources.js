@@ -5,7 +5,10 @@
   var L = root.Logic;
   var TV = root.TVOS || null;
   var IMG = "https://image.tmdb.org/t/p/w780", API = "https://api.themoviedb.org/3";
-  var cache = {};
+  // TMDB answers are kept for a few hours: the home stays open for weeks, and must not show the same
+  // suggestions for all of them.
+  var cache = {}, CACHE_MS = 6 * 3600000, CACHE_MAX = 200;
+  var lang = "en-NZ", problem = "";   // problem: "" (fine), "key" (TMDB refused the key) or "net"
 
   function fromNative(fn) { try { return TV && TV[fn] ? JSON.parse(TV[fn]() || "null") : null; } catch (e) { return null; } }
 
@@ -21,7 +24,7 @@
       var pkg = w["package"] || (w.app && w.app["package"]) || "";
       var p = L.platformOfPkg(pkg);
       var sub = [w.season && w.episode ? "S" + w.season + " E" + w.episode : "", w.episode_title || ""].filter(Boolean).join(" ");
-      return { title: w.title, sub: sub || (w.app && w.app.name) || "", art: w.backdrop || "", pkg: pkg, platform: p ? p.id : "", wn: w.id,
+      return { title: w.title, sub: sub || (w.app && w.app.name) || "", art: w.backdrop || "", pkg: pkg, platform: p ? p.id : pkg, wn: w.id,
         progress: w.progress || 0, source: "watchnext", genres: [] };
     });
   }
@@ -34,7 +37,7 @@
       diag: r.diag,
       items: (r.items || []).map(function (x) {
         var p = L.platformOfPkg(x["package"]);
-        return { title: x.title, sub: x.channel || "", desc: x.desc || "", art: x.art || "", pkg: x["package"], platform: p ? p.id : "",
+        return { title: x.title, sub: x.channel || "", desc: x.desc || "", art: x.art || "", pkg: x["package"], platform: p ? p.id : x["package"] || "",
           pid: x.id, genres: L.canonGenres(x.genre), source: "published" };
       })
     };
@@ -42,12 +45,23 @@
 
   // ---- TMDB
   function tget(cfg, path, params) {
-    var q = "api_key=" + encodeURIComponent(cfg.tmdb.api_key) + "&language=en-NZ&watch_region=" + cfg.tmdb.region;
+    var q = "api_key=" + encodeURIComponent(cfg.tmdb.api_key) + "&language=" + lang + "&watch_region=" + cfg.tmdb.region;
     Object.keys(params || {}).forEach(function (k) { q += "&" + k + "=" + encodeURIComponent(params[k]); });
     var url = API + path + "?" + q;
-    if (cache[url]) return cache[url];
-    return (cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error("tmdb " + r.status); return r.json(); })
-      .catch(function () { delete cache[url]; return { results: [] }; }));
+    var now = Date.now(), had = cache[url];
+    if (had && now - had.t < CACHE_MS && now >= had.t) return had.p;
+    var keys = Object.keys(cache);
+    if (keys.length >= CACHE_MAX) keys.sort(function (a, b) { return cache[a].t - cache[b].t; }).slice(0, CACHE_MAX / 4).forEach(function (k) { delete cache[k]; });
+    var entry = cache[url] = { t: now, p: null };
+    entry.p = fetch(url).then(function (r) {
+      if (!r.ok) { problem = r.status === 401 ? "key" : "net"; throw new Error("tmdb " + r.status); }
+      return r.json();
+    }).then(function (j) { problem = ""; return j; }).catch(function () {
+      if (problem !== "key") problem = "net";
+      if (cache[url] === entry) delete cache[url];
+      return { results: [] };
+    });
+    return entry.p;
   }
   function tItem(r, kind, p, avail) {
     return { title: r.title || r.name, sub: (kind === "tv" ? "Series" : "Film") + (avail === "rent" ? " - rent" : avail === "buy" ? " - buy" : ""),
@@ -129,5 +143,8 @@
     });
   }
 
-  root.Sources = { installedPackages: installedPackages, watchNext: watchNext, published: published, platformRow: platformRow, search: search, genresOf: genresOf };
+  function setLocale(l) { if (/^[a-z]{2}-[A-Z]{2}$/.test(String(l || ""))) lang = l; }
+  function tmdbProblem() { return problem; }
+
+  root.Sources = { setLocale: setLocale, tmdbProblem: tmdbProblem, installedPackages: installedPackages, watchNext: watchNext, published: published, platformRow: platformRow, search: search, genresOf: genresOf };
 })(typeof window !== "undefined" ? window : this);
