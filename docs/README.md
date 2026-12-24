@@ -22,11 +22,11 @@ Every couch-tv guide in one place, grouped by what you want to do.
 |---|---|
 | [TV-HOME.md](TV-HOME.md) | Every feature of the TV home and the Home settings |
 | [MAKE-A-SCENE.md](MAKE-A-SCENE.md) | Make your own home scene, with its own glass clock, from any picture |
-| [REMOTE.md](REMOTE.md) | The phone remote: how it is hosted and how to install it |
-| [REMOTES.md](REMOTES.md) | TV remotes, game controllers and keyboards: which keys do what |
-| [ASK-PROVIDERS.md](ASK-PROVIDERS.md) | Which AI services on-TV mode can use to answer "put on Bluey", and how to set one up |
-| [IMPORT.md](../bridge/IMPORT.md) | Bring in your past Netflix and YouTube history so the picks start smart (option B) |
-| [SYNC.md](SYNC.md) | Two TVs, one show: play the same show on two TVs in step (experimental) |
+| [REMOTE.md](https://github.com/Seagey/couch-tv/blob/main/docs/REMOTE.md) | The phone remote: how it is hosted and how to install it |
+| [REMOTES.md](https://github.com/Seagey/couch-tv/blob/main/docs/REMOTES.md) | TV remotes, game controllers and keyboards: which keys do what |
+| [ASK-PROVIDERS.md](https://github.com/Seagey/couch-tv/blob/main/docs/ASK-PROVIDERS.md) | Which AI services on-TV mode can use to answer "put on Bluey", and how to set one up |
+| [IMPORT.md](https://github.com/Seagey/couch-tv/blob/main/bridge/IMPORT.md) | Bring in your past Netflix and YouTube history so the picks start smart (option B) |
+| [SYNC.md](https://github.com/Seagey/couch-tv/blob/main/docs/SYNC.md) | Two TVs, one show: play the same show on two TVs in step (experimental) |
 | [UPDATES.md](UPDATES.md) | The full update history, release by release |
 
 ## Configuration and running
@@ -34,35 +34,35 @@ Every couch-tv guide in one place, grouped by what you want to do.
 | Guide | What it is for |
 |---|---|
 | [CONFIG.md](CONFIG.md) | `config.json`, every setting |
-| [DOCKER.md](DOCKER.md) | Run the bridge in Docker on a NAS or any other always-on machine |
-| [on-tv/README.md](../on-tv/README.md) | On-TV mode (option C): the bridge inside an app on the TV, the remote with no computer |
-| [NO-BRIDGE.md](../NO-BRIDGE.md) | No always-on computer? The two options that need none |
+| [DOCKER.md](https://github.com/Seagey/couch-tv/blob/main/docs/DOCKER.md) | Run the bridge in Docker on a NAS or any other always-on machine |
+| [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md) | On-TV mode (option C): the bridge inside an app on the TV, the remote with no computer |
+| [NO-BRIDGE.md](https://github.com/Seagey/couch-tv/blob/main/NO-BRIDGE.md) | No always-on computer? The two options that need none |
 
 ## Per TV
 
 | TV | Guide | First test |
 |---|---|---|
-| Samsung (Tizen) | [SAMSUNG.md](SAMSUNG.md) | |
-| LG (webOS) | [LG.md](LG.md) | |
-| Roku | [ROKU.md](ROKU.md) | |
-| Fire TV Stick (Fire OS) | [FIRE-TV-STICK.md](FIRE-TV-STICK.md) | |
-| Fire TV on Vega OS | [FIRE-VEGA.md](FIRE-VEGA.md) | [FIRE-VEGA-TESTING.md](FIRE-VEGA-TESTING.md) |
-| Hisense VIDAA | [VIDAA.md](VIDAA.md) | [VIDAA-TESTING.md](VIDAA-TESTING.md) |
-| Philips with Titan OS | [PHILIPS-TITAN.md](PHILIPS-TITAN.md) | [PHILIPS-TITAN-TESTING.md](PHILIPS-TITAN-TESTING.md) |
-| Older Philips (Saphi) | [PHILIPS-SAPHI.md](PHILIPS-SAPHI.md) | [PHILIPS-SAPHI-TESTING.md](PHILIPS-SAPHI-TESTING.md) |
-| Panasonic Viera | [PANASONIC.md](PANASONIC.md) | [PANASONIC-TESTING.md](PANASONIC-TESTING.md) |
-| VIZIO (SmartCast and VIZIO OS) | [VIZIO.md](VIZIO.md) | [VIZIO-TESTING.md](VIZIO-TESTING.md) |
-| Apple TV | [APPLE-TV.md](APPLE-TV.md) | [APPLE-TV-TESTING.md](APPLE-TV-TESTING.md) |
-| TiVo OS (JVC, Telefunken and other Vestel built sets) | [TIVO.md](TIVO.md) | `scripts/tivo-check.py` (read only, in TIVO.md) |
+| Samsung (Tizen) | [SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md) | |
+| LG (webOS) | [LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md) | |
+| Roku | [ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md) | |
+| Fire TV Stick (Fire OS) | [FIRE-TV-STICK.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-TV-STICK.md) | |
+| Fire TV on Vega OS | [FIRE-VEGA.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md) | [FIRE-VEGA-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA-TESTING.md) |
+| Hisense VIDAA | [VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md) | [VIDAA-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA-TESTING.md) |
+| Philips with Titan OS | [PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md) | [PHILIPS-TITAN-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN-TESTING.md) |
+| Older Philips (Saphi) | [PHILIPS-SAPHI.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md) | [PHILIPS-SAPHI-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI-TESTING.md) |
+| Panasonic Viera | [PANASONIC.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md) | [PANASONIC-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC-TESTING.md) |
+| VIZIO (SmartCast and VIZIO OS) | [VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md) | [VIZIO-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO-TESTING.md) |
+| Apple TV | [APPLE-TV.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md) | [APPLE-TV-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV-TESTING.md) |
+| TiVo OS (JVC, Telefunken and other Vestel built sets) | [TIVO.md](https://github.com/Seagey/couch-tv/blob/main/docs/TIVO.md) | `scripts/tivo-check.py` (read only, in TIVO.md) |
 
 ## For developers
 
 | Guide | What it is for |
 |---|---|
 | [HOW-IT-WORKS.md](HOW-IT-WORKS.md) | How the parts fit together, privacy and safety, and the limits |
-| [bridge/API.md](../bridge/API.md) | The TV bridge API: the contract for the phone remote and the TV home |
-| [bridge/DEEPLINKS.md](../bridge/DEEPLINKS.md) | How the bridge opens a show on a Google TV, and what was tested on one TV |
-| [on-tv/REAL-TV-TEST.md](../on-tv/REAL-TV-TEST.md) | The first test of on-TV mode on a real TV, for whoever runs it |
-| [sync/README.md](../sync/README.md) | The tester's notes for two TVs, one show: how it works inside and every measurement |
-| [tests/fake-player/README.md](../tests/fake-player/README.md) | A tiny Android app for the Keep watching simulation (tests only, never shipped) |
+| [bridge/API.md](https://github.com/Seagey/couch-tv/blob/main/bridge/API.md) | The TV bridge API: the contract for the phone remote and the TV home |
+| [bridge/DEEPLINKS.md](https://github.com/Seagey/couch-tv/blob/main/bridge/DEEPLINKS.md) | How the bridge opens a show on a Google TV, and what was tested on one TV |
+| [on-tv/REAL-TV-TEST.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/REAL-TV-TEST.md) | The first test of on-TV mode on a real TV, for whoever runs it |
+| [sync/README.md](https://github.com/Seagey/couch-tv/blob/main/sync/README.md) | The tester's notes for two TVs, one show: how it works inside and every measurement |
+| [tests/fake-player/README.md](https://github.com/Seagey/couch-tv/blob/main/tests/fake-player/README.md) | A tiny Android app for the Keep watching simulation (tests only, never shipped) |
 | [tv-home/web/backgrounds/CREDITS.md](../tv-home/web/backgrounds/CREDITS.md) | The background photos: place, photographer, licence and source |

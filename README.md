@@ -14,9 +14,11 @@ apps, round glass buttons. The original copyright is kept in [LICENSE](LICENSE).
   Turn the wallpaper off in Settings and the same area becomes a wide art banner instead of the scenes. Everything
   below it stays exactly the same.
 - **Search** with an on-screen keyboard and genre and mood chips (Comedy, Feel-good, ...), limited to the apps you have.
-  Rent and buy titles are marked.
-- **My List**, kept on the TV. Add from the banner, any card or search; hold OK on a card for the menu.
-- **Surprise me** picks a title and asks if you want to open it.
+  Rent and buy titles are marked. It is forgiving: "spiderman" finds Spider-Man, "pokemon" finds Pokémon, best match first.
+- **My List**, kept on the TV. Add from the banner, any card or search; hold OK on a card for the menu
+  (in My List it can move a title to the front).
+- **Surprise me** picks a title and asks if you want to open it. It skips what you are already watching and what it
+  offered lately.
 - **Gemini** button and "Ask Gemini" in search just hand over to the TV's own assistant. There is no AI in this app.
 - **TMDB** is optional and off by default. With your own key in `config.json` it adds more titles for your region
   (NZ by default), with rent and buy offers. No key, no requests. No ads, ever: a test fails if the home touches a host
@@ -41,6 +43,11 @@ JDK 21 and the Android SDK (platform 34).
 ```sh
 sh scripts/build-apk.sh                    # APK in dist/, uses config.json if there is one
 sh tv-home/tools/install.sh emulator-5554  # refuses anything but an emulator unless I_MEAN_A_REAL_TV=yes
+```
+To send new settings to a TV without a rebuild, start the `.Setup` alias over ADB; Android refuses it to other apps, so
+nothing else on the TV can change your settings:
+```sh
+adb shell am start -n app.couchtv.launcher/.Setup --es config_b64 "$(base64 < config.json | tr -d '\n')"
 ```
 The first start asks whether to make it your home screen. "Not now" keeps it as a normal app.
 

@@ -23,10 +23,10 @@ flowchart LR
 Samsung, LG and Roku are reached over their own network remotes instead of the Android TV Remote
 protocol and ADB.
 
-- API contract: [bridge/API.md](../bridge/API.md).
-- How shows open in each streaming app: [bridge/DEEPLINKS.md](../bridge/DEEPLINKS.md).
+- API contract: [bridge/API.md](https://github.com/Seagey/couch-tv/blob/main/bridge/API.md).
+- How shows open in each streaming app: [bridge/DEEPLINKS.md](https://github.com/Seagey/couch-tv/blob/main/bridge/DEEPLINKS.md).
 - Watch history, taste and picks stay on your computer in `bridge/data/`. That folder is in
-  `.gitignore`. You can import your own Netflix and YouTube history: [bridge/IMPORT.md](../bridge/IMPORT.md).
+  `.gitignore`. You can import your own Netflix and YouTube history: [bridge/IMPORT.md](https://github.com/Seagey/couch-tv/blob/main/bridge/IMPORT.md).
 
 ## The parts
 
@@ -50,7 +50,7 @@ Each TV has its own guide in [the docs index](README.md).
 Two Android TVs or Google TVs can be started on the same show within a few hundredths of a second of
 each other, so two rooms do not echo. It needs a small helper app on each TV and a computer to run
 one command. It has only been tried on two TVs, with YouTube and Netflix, and Samsung, LG, Roku and VIDAA
-cannot do it. Read [docs/SYNC.md](SYNC.md) first.
+cannot do it. Read [docs/SYNC.md](https://github.com/Seagey/couch-tv/blob/main/docs/SYNC.md) first.
 
 ## Privacy and safety
 

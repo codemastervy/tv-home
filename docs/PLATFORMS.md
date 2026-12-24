@@ -38,18 +38,18 @@ A, B and C are the [three ways to run it](../README.md#three-ways-to-run-it).
 | **XGIMI projector** (Android TV 11, XK03H) | Yes, through `apply.sh` (reported by a user) | Not reported | Yes. "Use as home screen" alone does not take the Home button there: use `apply.sh` (option A). No Wireless debugging: USB debugging opens ADB on 5555 (thanks nithinjak, [#159](https://github.com/Seagey/couch-tv/issues/159)) |
 | **Bell Streamer** (Bell Canada, Android TV 12) | **Beta**, untested ([#168](https://github.com/Seagey/couch-tv/issues/168)): Bell's Fibe TV app is the home, so `apply.sh` switches the Home button watch on and couch-tv comes back after Fibe flashes up. Opening Fibe from the couch-tv tile works; a Fibe button on the remote brings couch-tv back instead | Not reported | Not reported |
 | **Nvidia Shield** | Yes (not tested) | Yes | Yes (not tested) |
-| **Fire TV on Fire OS** (Fire OS 6, 7 and 8: Fire TV Stick 4K 1st gen and newer, Stick 4K Max, Cube) | Partial. Takes the Home key back, but Amazon's home flashes up first | Partial | Partial. It takes the Home key back, but on current Fire OS the phone remote cannot press keys or type ([why](../on-tv/README.md#fire-tv-fire-os)) |
-| **Fire TV on Vega OS** (Stick 4K Select and newer) | App only, built once with Amazon's free developer tools | **Beta**, with a computer at home that stays on: an app that opens itself when the stick comes up. Amazon's Home button still opens Amazon's home; the phone remote works while couch-tv is in front, and Netflix and YouTube open from the phone ([how](FIRE-VEGA.md)) | No |
-| **Samsung** (Tizen) | App only, opened from Samsung's app row (or reopened by its Autorun Last App) | With a computer at home: yes, as an app that opens itself, not a true home screen ([how](SAMSUNG.md)) | No |
-| **LG** (webOS) | App only, opened from LG's app row, while Developer Mode lasts | With a computer at home: as an app that opens itself, like the Samsung. Built, and run on ten real LGs so far ([how](LG.md)) | No |
-| **Roku** (TV or box) | App only, a sideloaded channel opened from Roku's home row, while Developer Mode is on | With a computer at home: as a channel that opens itself, not a true home screen. Built from Roku's documentation, first real Roku reports wanted ([how](ROKU.md)) | No |
-| **Hisense with VIDAA** | App only: a tile on the app row where the firmware allows it, else the TV's browser | **Beta**, with a computer at home that stays on: a page that opens itself in the TV's browser. VIDAA's Home button still opens VIDAA's home unless you opt in with `keep_home` ([how](VIDAA.md)). On older firmware the TV Browser gives the page a mouse cursor only, so you point and click ([what to expect](VIDAA.md#what-to-expect-on-older-vidaa-firmware-field-report-firmware-p0218)) | No |
-| **Philips with Titan OS** (mostly Europe) | Needs a Titan app: a Titan store app or Titan's DevView, not there yet | **Beta**, with a computer at home that stays on: the phone remote works now (power, keys, volume, inputs, apps). The home opens once there is a Titan app ([how](PHILIPS-TITAN.md)) | No |
-| **Older Philips with Saphi** (about 2015 to 2019, not Android) | No | **Beta**, with a computer at home that stays on: phone remote, and couch-tv's page opens in the TV's browser if your set offers one. Philips's Home button still opens Philips's menu ([how](PHILIPS-SAPHI.md)) | No |
-| **VIZIO** (SmartCast, VIZIO OS) | No (no browser, no sideloading) | **Beta, phone remote**, with a computer at home that stays on: power, volume, inputs and opening apps. Also a Beta that loads the home in the TV's webview when you run a script, tried on one set ([how](VIZIO.md#the-home)) | No |
-| **Panasonic Viera** (My Home Screen and older Vieras) | No | **Beta**, with a computer at home that stays on: phone remote, and a page that opens itself in the TV's browser. Panasonic's Home button still opens Panasonic's home ([how](PANASONIC.md)) | No |
-| **Apple TV** | No: Apple lets no app replace its home | **Beta**, with a computer at home that stays on: phone remote (keys, sleep and wake, opening apps), and the couch-tv home as an Apple TV app, Couch TV (Beta, free with your own Apple ID and a Mac, reinstalled weekly by the computer at home). Apple's Home button still opens Apple's home ([how](APPLE-TV.md)) | No |
-| **TiVo OS** (JVC, Telefunken and other Vestel built sets) | No | **Beta**, with a computer at home that stays on: phone remote, and a page that opens itself in the TV's browser from a Speed Dial tile you add once. TiVo's Home button still opens TiVo's home. Run on one real JVC so far ([how](TIVO.md)) | No |
+| **Fire TV on Fire OS** (Fire OS 6, 7 and 8: Fire TV Stick 4K 1st gen and newer, Stick 4K Max, Cube) | Partial. Takes the Home key back, but Amazon's home flashes up first | Partial | Partial. It takes the Home key back, but on current Fire OS the phone remote cannot press keys or type ([why](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md#fire-tv-fire-os)) |
+| **Fire TV on Vega OS** (Stick 4K Select and newer) | App only, built once with Amazon's free developer tools | **Beta**, with a computer at home that stays on: an app that opens itself when the stick comes up. Amazon's Home button still opens Amazon's home; the phone remote works while couch-tv is in front, and Netflix and YouTube open from the phone ([how](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md)) | No |
+| **Samsung** (Tizen) | App only, opened from Samsung's app row (or reopened by its Autorun Last App) | With a computer at home: yes, as an app that opens itself, not a true home screen ([how](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md)) | No |
+| **LG** (webOS) | App only, opened from LG's app row, while Developer Mode lasts | With a computer at home: as an app that opens itself, like the Samsung. Built, and run on ten real LGs so far ([how](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md)) | No |
+| **Roku** (TV or box) | App only, a sideloaded channel opened from Roku's home row, while Developer Mode is on | With a computer at home: as a channel that opens itself, not a true home screen. Built from Roku's documentation, first real Roku reports wanted ([how](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md)) | No |
+| **Hisense with VIDAA** | App only: a tile on the app row where the firmware allows it, else the TV's browser | **Beta**, with a computer at home that stays on: a page that opens itself in the TV's browser. VIDAA's Home button still opens VIDAA's home unless you opt in with `keep_home` ([how](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md)). On older firmware the TV Browser gives the page a mouse cursor only, so you point and click ([what to expect](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md#what-to-expect-on-older-vidaa-firmware-field-report-firmware-p0218)) | No |
+| **Philips with Titan OS** (mostly Europe) | Needs a Titan app: a Titan store app or Titan's DevView, not there yet | **Beta**, with a computer at home that stays on: the phone remote works now (power, keys, volume, inputs, apps). The home opens once there is a Titan app ([how](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md)) | No |
+| **Older Philips with Saphi** (about 2015 to 2019, not Android) | No | **Beta**, with a computer at home that stays on: phone remote, and couch-tv's page opens in the TV's browser if your set offers one. Philips's Home button still opens Philips's menu ([how](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md)) | No |
+| **VIZIO** (SmartCast, VIZIO OS) | No (no browser, no sideloading) | **Beta, phone remote**, with a computer at home that stays on: power, volume, inputs and opening apps. Also a Beta that loads the home in the TV's webview when you run a script, tried on one set ([how](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md#the-home)) | No |
+| **Panasonic Viera** (My Home Screen and older Vieras) | No | **Beta**, with a computer at home that stays on: phone remote, and a page that opens itself in the TV's browser. Panasonic's Home button still opens Panasonic's home ([how](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md)) | No |
+| **Apple TV** | No: Apple lets no app replace its home | **Beta**, with a computer at home that stays on: phone remote (keys, sleep and wake, opening apps), and the couch-tv home as an Apple TV app, Couch TV (Beta, free with your own Apple ID and a Mac, reinstalled weekly by the computer at home). Apple's Home button still opens Apple's home ([how](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md)) | No |
+| **TiVo OS** (JVC, Telefunken and other Vestel built sets) | No | **Beta**, with a computer at home that stays on: phone remote, and a page that opens itself in the TV's browser from a Speed Dial tile you add once. TiVo's Home button still opens TiVo's home. Run on one real JVC so far ([how](https://github.com/Seagey/couch-tv/blob/main/docs/TIVO.md)) | No |
 
 ## It depends on the model, not the brand
 
@@ -79,7 +79,7 @@ the phone remote's keys and typing do not: Amazon blocks an app from using the T
 use option B for the full remote). Amazon does not let another home
 screen replace its own, so couch-tv watches for Amazon's home and puts its own home back on top;
 Amazon's home still flashes up for a moment first. Options A and B: `apply.sh` switches the watch
-on by itself. Option C needs three one-off ADB grants: [on-tv/README.md](../on-tv/README.md#fire-tv-fire-os).
+on by itself. Option C needs three one-off ADB grants: [on-tv/README.md](https://github.com/Seagey/couch-tv/blob/main/on-tv/README.md#fire-tv-fire-os).
 Fire OS 6 sticks (Android 7.1) need a release newer than 0.3.
 
 ## Samsung
@@ -92,7 +92,7 @@ it every time the TV is switched on, so it needs a computer that stays on. Samsu
 button still opens Samsung's menu. The phone remote and the assistant work: Netflix plays the
 show by itself, YouTube opens the video, Prime Video, Stan, Binge, Paramount+ and Apple TV are
 handed the title, and other apps open on their home page. No "what is playing" and no
-screenshots. Setup and limits: [SAMSUNG.md](SAMSUNG.md).
+screenshots. Setup and limits: [SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md).
 
 ## LG
 
@@ -106,7 +106,7 @@ opens the video, other apps open on their home page. No "what is playing" and no
 It has run on ten real LGs so far (from webOS 4.10 to 2025 models on webOS 10.3.2 and 11.2, and one
 upgraded to webOS 26): if you try it on another model, please
 open an issue and say how it went. Setup and limits:
-[LG.md](LG.md).
+[LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md).
 
 ## Roku
 
@@ -120,9 +120,9 @@ YouTube opens the video, other apps open on their home page. No screenshots and 
 playing. **It was built from Roku's documentation and tested against a test Roku and a simulator, and the channel
 has since run on one real Roku TV (Roku OS 16, no bridge); the bridge path has not been seen on a real
 Roku**, so expect to fix something. Roku OS 16 blocks a channel's own remote calls, so with no bridge
-build with `--apps-from` ([ROKU.md](ROKU.md)). Newer Roku OS also limits remote control
+build with `--apps-from` ([ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md)). Newer Roku OS also limits remote control
 until "Control by mobile apps" is switched to Permissive or Enabled. If you try it, please open an issue
-and say how it went. Setup and limits: [ROKU.md](ROKU.md).
+and say how it went. Setup and limits: [ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md).
 
 ## The Beta paths
 
@@ -143,7 +143,7 @@ does, and every time the TV is switched on it opens couch-tv's home in the TV's 
 the app row, on older firmware that still accepts one). VIDAA's Home button still opens VIDAA's home unless you opt in with `keep_home: true` (Beta), and
 couch-tv never roots a TV. The phone remote works; apps open on their own page; no "what is playing" and
 no screenshots. Newer firmware needs a certificate you take from your own copy of Hisense's phone app
-(couch-tv does not include it). Setup and limits: [VIDAA.md](VIDAA.md).
+(couch-tv does not include it). Setup and limits: [VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md).
 
 **On older VIDAA firmware** (field report on firmware P0218, thanks trentosc, #131) it connects, pairs, and
 opens itself from a bookmark saved in the TV Browser, but that browser gives a page a mouse cursor only,
@@ -159,7 +159,7 @@ TV's apps and the assistant on top of those. couch-tv's home needs a Titan app t
 couch-tv app in Titan's store, or Titan's DevView developer app. Neither is there yet, so for now the home
 stays Philips's. Pairing needs a key from Philips's own phone app that you save yourself (couch-tv does
 not include it). Mostly Philips TVs sold in Europe from 2023. Setup, limits and the home routes:
-[PHILIPS-TITAN.md](PHILIPS-TITAN.md).
+[PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md).
 
 ### Older Philips with Saphi
 
@@ -170,8 +170,8 @@ and couch-tv's page opens in the TV's own browser each time it is switched on, i
 browser to the network remote. The browser's bar can show and the remote's Home button still opens
 Philips's menu. Many of these sets need no pairing; some want a PIN and some have no network remote at
 all, so it depends on the model. A two minute test in a web browser tells you which:
-[PHILIPS-SAPHI-TESTING.md](PHILIPS-SAPHI-TESTING.md). Setup and limits:
-[PHILIPS-SAPHI.md](PHILIPS-SAPHI.md).
+[PHILIPS-SAPHI-TESTING.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI-TESTING.md). Setup and limits:
+[PHILIPS-SAPHI.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md).
 
 ### Fire TV on Vega OS
 
@@ -181,7 +181,7 @@ all, so it depends on the model. A two minute test in a web browser tells you wh
 tools (a free Amazon Developer account, a Mac or Linux computer and a USB cable), and the computer at home
 opens it when the stick comes up. Amazon's Home button still opens Amazon's home, the phone remote presses
 arrows and OK while couch-tv is in front but not volume or power off, and only Netflix and YouTube open
-from the phone. Setup and limits: [FIRE-VEGA.md](FIRE-VEGA.md).
+from the phone. Setup and limits: [FIRE-VEGA.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md).
 
 ### VIZIO
 
@@ -191,8 +191,8 @@ from the phone. Setup and limits: [FIRE-VEGA.md](FIRE-VEGA.md).
 own phone app does: power, the remote's keys, volume, switching inputs by name, and opening Netflix,
 YouTube, Prime Video, Disney+ and other apps on their own page. couch-tv's home does not open on a VIZIO by itself:
 VIZIO OS has no browser, takes no sideloaded app, and its app programme is a closed partner scheme.
-A Beta loads it in the TV's own webview when you run a script, tried on one set ([VIZIO.md](VIZIO.md), "The home"). VIZIO's Home button opens VIZIO's home. No "what is playing" title, no typing and no screenshots. You
-type a PIN the TV shows once. Setup and limits: [VIZIO.md](VIZIO.md).
+A Beta loads it in the TV's own webview when you run a script, tried on one set ([VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md), "The home"). VIZIO's Home button opens VIZIO's home. No "what is playing" title, no typing and no screenshots. You
+type a PIN the TV shows once. Setup and limits: [VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md).
 
 ### Panasonic Viera
 
@@ -204,7 +204,7 @@ on it opens couch-tv's home in the TV's web browser a few seconds later. The bro
 visible and Panasonic's Home button still opens Panasonic's home. The phone remote works, with a real
 volume level; apps open on their own page; no "what is playing" and no screenshots. 2018 and newer sets
 pair once with a PIN on the TV. Panasonic's Google TV models are normal couch-tv TVs. Setup, limits and
-the read only first test: [PANASONIC.md](PANASONIC.md).
+the read only first test: [PANASONIC.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md).
 
 ### Apple TV
 
@@ -217,7 +217,7 @@ with the glass clock, the date and weather, people, Keep watching, your apps and
 every time the Apple TV wakes. Apple's own Home button still opens Apple's home. You put Couch TV on the
 Apple TV yourself, free, with Xcode on a Mac and your own Apple ID; Apple makes that run out after 7 days,
 so the computer at home reinstalls it each week with `scripts/appletv-resign.sh` (or once a year with
-Apple's paid developer programme). Limits and steps: [APPLE-TV.md](APPLE-TV.md).
+Apple's paid developer programme). Limits and steps: [APPLE-TV.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md).
 
 ### TiVo OS
 
@@ -228,7 +228,7 @@ bridge talks to it the way Vestel's own phone app does, and every time the TV is
 the keys that open couch-tv in the TV's browser, from a Speed Dial tile you add once. With the browser's
 bar switched off the page fills the screen. TiVo's Home button still opens TiVo's home, the TV gives no
 volume level, and only Netflix and Prime Video open from the phone. Worked out on one real JVC; the
-list of what ran there and what did not is in [TIVO.md](TIVO.md).
+list of what ran there and what did not is in [TIVO.md](https://github.com/Seagey/couch-tv/blob/main/docs/TIVO.md).
 
 ## Want everything on a TV that is not Google TV or Android TV?
 

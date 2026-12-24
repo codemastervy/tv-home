@@ -2,7 +2,7 @@
 
 Research from public sources (linked below). Only Google TV has been tested
 by the author. Everything else is what the sources say, not tested (Samsung and LG have since run on real
-TVs, see their pages, and so has Hisense VIDAA; Philips Titan OS has answered a read only check on one real TV but is not paired; Roku has run as a channel on one real TV, with no bridge; Philips Saphi, VIZIO and Panasonic have not run on a real TV; on TiVo OS the keys and the way to couch-tv's page ran on one real JVC, sent by hand, see [TIVO.md](TIVO.md)).
+TVs, see their pages, and so has Hisense VIDAA; Philips Titan OS has answered a read only check on one real TV but is not paired; Roku has run as a channel on one real TV, with no bridge; Philips Saphi, VIZIO and Panasonic have not run on a real TV; on TiVo OS the keys and the way to couch-tv's page ran on one real JVC, sent by hand, see [TIVO.md](https://github.com/Seagey/couch-tv/blob/main/docs/TIVO.md)).
 
 - **A. TV home only:** an app replaces the TV's home screen.
 - **B. Computer bridge:** a computer at home controls the TV with the Android TV Remote protocol
@@ -18,28 +18,28 @@ TVs, see their pages, and so has Hisense VIDAA; Philips Titan OS has answered a 
 | Xiaomi TV Stick 4K (Android TV 11) | Yes (reported by a user, not tested by us) | Not reported | Not reported |
 | XGIMI projector (Android TV 11, XK03H) | Yes, through `apply.sh` (reported by a user, not tested by us) | Not reported | Yes (reported by a user: phone remote, keys, typing and apps; use `apply.sh` for the Home button) |
 | Bell Streamer (Bell Canada, Android TV 12) | **Beta**, untested (reported by Sparkybabcia, [#168](https://github.com/Seagey/couch-tv/issues/168)): Bell's Fibe TV app is the box's home, so `apply.sh` switches the Home button watch on. Fibe may flash up before couch-tv comes back. Opening Fibe from the couch-tv tile works; a Fibe button on the remote brings couch-tv back instead | Not reported | Not reported |
-| Epson LS300 projector (Android TV 14) | Yes on one unit (reported by mazzanfar, [#194](https://github.com/Seagey/couch-tv/pull/194), not tested by us): installed over paired Wireless debugging, apps, controls and a restart worked. That unit already had another launcher, so the Home button on stock firmware is unverified ([details](EPSON.md)) | Not tested | Not tested |
-| Epson LS650, LS800, and the Android TV streaming device that comes with the LS500 | **Beta**, untested: they run Android TV, but nobody has tried couch-tv on them yet ([details](EPSON.md#other-ls-models)) | Not tested | Not tested |
+| Epson LS300 projector (Android TV 14) | Yes on one unit (reported by mazzanfar, [#194](https://github.com/Seagey/couch-tv/pull/194), not tested by us): installed over paired Wireless debugging, apps, controls and a restart worked. That unit already had another launcher, so the Home button on stock firmware is unverified ([details](https://github.com/Seagey/couch-tv/blob/main/docs/EPSON.md)) | Not tested | Not tested |
+| Epson LS650, LS800, and the Android TV streaming device that comes with the LS500 | **Beta**, untested: they run Android TV, but nobody has tried couch-tv on them yet ([details](https://github.com/Seagey/couch-tv/blob/main/docs/EPSON.md#other-ls-models)) | Not tested | Not tested |
 | Nvidia Shield | Yes (not tested) | Yes | Yes (not tested) |
 | Onn (Google TV) | Yes | Yes | Partial |
 | Fire TV on Fire OS 6, 7 and 8 (Stick 4K 1st and 2nd gen, Stick 4K Max, Cube) | Partial | Partial | Partial (home screen confirmed on a Stick 4K 2nd gen by a user; phone remote keys blocked on current Fire OS) |
-| Fire TV on Vega OS (Stick 4K Select, Stick HD 2026, 4K gen 3) | App only: built with Amazon's free developer tools | **Beta**: an app the bridge opens when the stick comes up, not a home screen (Amazon's Home button still opens Amazon's home). Phone remote arrows and OK while couch-tv is in front ([FIRE-VEGA.md](FIRE-VEGA.md)) | No |
-| Samsung (Tizen) | App only | As an app the bridge opens on power-on, not a home screen ([SAMSUNG.md](SAMSUNG.md)) | No |
-| LG (webOS) | Home screen: root only, fragile. As an app: while Developer Mode lasts ([LG.md](LG.md)) | As an app the bridge opens on power-on, like Samsung. Built, and run on thirteen real LGs so far ([LG.md](LG.md)) | No |
-| Roku (TV or box) | App only (a sideloaded channel), while Developer Mode is on | As a channel the bridge opens on power-on, like Samsung and LG. Built from Roku's documentation. The channel has run on one real Roku TV (Roku OS 16, no bridge; Roku OS 16 refuses a channel's own ECP, so there the app list is baked in at build time with `--apps-from`). The bridge, the power on hook and deep links are **not yet seen on a real Roku** ([ROKU.md](ROKU.md)) | No |
-| Hisense VIDAA | App only: a Couch TV tile on firmware that still allows it, else the TV's browser | **Beta**: a page the bridge opens on power-on, like Samsung and LG (VIDAA's Home button still opens VIDAA's home unless you turn on `keep_home`). Confirmed on a real Hisense 55U7N, VIDAA 9 ([VIDAA.md](VIDAA.md), #128). On older firmware (P0218) it connects, pairs and opens itself from a saved browser bookmark, but that TV Browser gives the page a mouse cursor only, so you point and click, couch-tv's own settings and app management can't be reached from the couch and loading is slow; for the full experience plug in a Google TV streamer (thanks trentosc, #131) | No |
-| Philips on Titan OS (mostly Europe, from 2023) | Needs a Titan app (Titan's store or DevView), not there yet | **Beta**: the phone remote works now (power, keys, volume, inputs, opening apps); the home opens once there is a Titan app. One real TV (a 43PUS8909/12) has answered the read only check; pairing and the rest are tested against a stand in so far ([PHILIPS-TITAN.md](PHILIPS-TITAN.md)) | No |
-| Older Philips with Saphi (about 2015 to 2019, not Android) | No | **Beta**: phone remote, and couch-tv's page opens in the TV's browser if your set offers it; no real home screen (Philips's Home button still opens Philips's menu). Depends on the model and firmware ([PHILIPS-SAPHI.md](PHILIPS-SAPHI.md)) | No |
-| VIZIO (SmartCast, VIZIO OS) | No (no browser, no sideloading) | **Beta, phone remote only**: power, volume, inputs and opening apps; couch-tv's home page cannot open on the TV. Tested against a stand in so far ([VIZIO.md](VIZIO.md)) | No |
-| Panasonic Viera (My Home Screen, older Vieras) | No | **Beta**: phone remote and a page that opens itself in the TV's browser (Panasonic's Home button still opens Panasonic's home) ([PANASONIC.md](PANASONIC.md)) | No |
-| Apple TV | No (Apple lets no app replace its home; tvOS has no web view) | **Beta**: phone remote and opening apps, and Couch TV, the home as an Apple TV app that opens itself, installed free from a Mac with your own Apple ID and reinstalled weekly by the computer at home (Apple's Home button still opens Apple's home) ([APPLE-TV.md](APPLE-TV.md)) | No |
-| TiVo OS (JVC, Telefunken and other Vestel built sets) | No (no outside apps, no app store) | **Beta**: phone remote and a page the bridge opens in the TV's browser, from a Speed Dial tile added once (TiVo's Home button still opens TiVo's home). Keys and the way to the page ran on one real JVC LT-50VUQ3455; the power on hook has not been watched on a real TV ([TIVO.md](TIVO.md)) | No |
+| Fire TV on Vega OS (Stick 4K Select, Stick HD 2026, 4K gen 3) | App only: built with Amazon's free developer tools | **Beta**: an app the bridge opens when the stick comes up, not a home screen (Amazon's Home button still opens Amazon's home). Phone remote arrows and OK while couch-tv is in front ([FIRE-VEGA.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md)) | No |
+| Samsung (Tizen) | App only | As an app the bridge opens on power-on, not a home screen ([SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md)) | No |
+| LG (webOS) | Home screen: root only, fragile. As an app: while Developer Mode lasts ([LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md)) | As an app the bridge opens on power-on, like Samsung. Built, and run on thirteen real LGs so far ([LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md)) | No |
+| Roku (TV or box) | App only (a sideloaded channel), while Developer Mode is on | As a channel the bridge opens on power-on, like Samsung and LG. Built from Roku's documentation. The channel has run on one real Roku TV (Roku OS 16, no bridge; Roku OS 16 refuses a channel's own ECP, so there the app list is baked in at build time with `--apps-from`). The bridge, the power on hook and deep links are **not yet seen on a real Roku** ([ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md)) | No |
+| Hisense VIDAA | App only: a Couch TV tile on firmware that still allows it, else the TV's browser | **Beta**: a page the bridge opens on power-on, like Samsung and LG (VIDAA's Home button still opens VIDAA's home unless you turn on `keep_home`). Confirmed on a real Hisense 55U7N, VIDAA 9 ([VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md), #128). On older firmware (P0218) it connects, pairs and opens itself from a saved browser bookmark, but that TV Browser gives the page a mouse cursor only, so you point and click, couch-tv's own settings and app management can't be reached from the couch and loading is slow; for the full experience plug in a Google TV streamer (thanks trentosc, #131) | No |
+| Philips on Titan OS (mostly Europe, from 2023) | Needs a Titan app (Titan's store or DevView), not there yet | **Beta**: the phone remote works now (power, keys, volume, inputs, opening apps); the home opens once there is a Titan app. One real TV (a 43PUS8909/12) has answered the read only check; pairing and the rest are tested against a stand in so far ([PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md)) | No |
+| Older Philips with Saphi (about 2015 to 2019, not Android) | No | **Beta**: phone remote, and couch-tv's page opens in the TV's browser if your set offers it; no real home screen (Philips's Home button still opens Philips's menu). Depends on the model and firmware ([PHILIPS-SAPHI.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md)) | No |
+| VIZIO (SmartCast, VIZIO OS) | No (no browser, no sideloading) | **Beta, phone remote only**: power, volume, inputs and opening apps; couch-tv's home page cannot open on the TV. Tested against a stand in so far ([VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md)) | No |
+| Panasonic Viera (My Home Screen, older Vieras) | No | **Beta**: phone remote and a page that opens itself in the TV's browser (Panasonic's Home button still opens Panasonic's home) ([PANASONIC.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md)) | No |
+| Apple TV | No (Apple lets no app replace its home; tvOS has no web view) | **Beta**: phone remote and opening apps, and Couch TV, the home as an Apple TV app that opens itself, installed free from a Mac with your own Apple ID and reinstalled weekly by the computer at home (Apple's Home button still opens Apple's home) ([APPLE-TV.md](https://github.com/Seagey/couch-tv/blob/main/docs/APPLE-TV.md)) | No |
+| TiVo OS (JVC, Telefunken and other Vestel built sets) | No (no outside apps, no app store) | **Beta**: phone remote and a page the bridge opens in the TV's browser, from a Speed Dial tile added once (TiVo's Home button still opens TiVo's home). Keys and the way to the page ran on one real JVC LT-50VUQ3455; the power on hook has not been watched on a real TV ([TIVO.md](https://github.com/Seagey/couch-tv/blob/main/docs/TIVO.md)) | No |
 
 **VIZIO, what it cannot do.** couch-tv's home page does not open on a VIZIO by itself: VIZIO OS has no
 browser, no sideloading and a closed app programme, and its Chromecast built in only opens registered
 receivers. So option B on a VIZIO is the phone remote and the assistant, not a home. Testers who already use
 Home Assistant's Cast dashboards or a DashCast style tool can try showing couch-tv's page that way and report
-back ([VIZIO.md](VIZIO.md), "One open experiment"); couch-tv has no code for it.
+back ([VIZIO.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIZIO.md), "One open experiment"); couch-tv has no code for it.
 
 ## Reported by people using it
 
@@ -67,14 +67,14 @@ Not tested by the author. Each line is what someone said worked on their own dev
   scaled; `samsung/app/tizen.css` now rounds the picture itself.
 - **LG OLED65C56LA (OLED C5, 2025, webOS 11.2, firmware 43.21.96): works**, reported by BlueSpark911 with
   the bridge on Windows 10. The first LG on webOS 11.2. The snags were Windows ones and are in
-  [LG.md](LG.md) ([issue #136](https://github.com/Seagey/couch-tv/issues/136)).
+  [LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md) ([issue #136](https://github.com/Seagey/couch-tv/issues/136)).
 - **Nokia Streaming Box 8000 (Sagemcom, SEI600NK4, Android TV 14): works**, reported by lelijk1tje with
   `apply.sh` and no computer left running (option A, `KEEP_AMBIENT=1`). The box keeps Google's home as
   the Home key target, so the Home button watch brings couch-tv back after a Home press, and couch-tv
   comes up by itself after a restart. Unlike the TiVo Stream 4K, the box's own service did not remove
   it ([issue #139](https://github.com/Seagey/couch-tv/issues/139)).
 - **LG QNED88T6A and NANO83A6A (2025, webOS 10.3): both work on one bridge**, reported by a user
-  who followed [LG.md](LG.md) and measured key presses on the TVs. Lighter home brought a key press
+  who followed [LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md) and measured key presses on the TVs. Lighter home brought a key press
   from about 50 ms to 16 ms on both. Developer Mode and couch-tv survived a firmware update; only
   Key Server had to be switched on again
   ([issue #89](https://github.com/Seagey/couch-tv/issues/89)).
@@ -89,7 +89,7 @@ Not tested by the author. Each line is what someone said worked on their own dev
   ([#187](https://github.com/Seagey/couch-tv/issues/187)).
 - **Hisense VIDAA, older firmware P0218: connects, pairs and opens couch-tv from a browser bookmark**, reported
   by trentosc. Navigation there is point and click, because the older TV Browser never passes the D pad to a
-  page. Details: [VIDAA.md](VIDAA.md) (thanks trentosc, [#131](https://github.com/Seagey/couch-tv/issues/131)).
+  page. Details: [VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md) (thanks trentosc, [#131](https://github.com/Seagey/couch-tv/issues/131)).
 - **Hisense 43A6N (VIDAA, firmware V0003.09.60A.Q0707, Germany): works with the bridge**, reported by
   Schielef. The modern login worked with the owner's own client certificate (from their copy of Hisense's
   app), PIN pairing held across later connections, the Couch TV tile went in and opened couch-tv, and the
@@ -148,7 +148,7 @@ Not tested by the author. Each line is what someone said worked on their own dev
   stays open ([issue #75](https://github.com/Seagey/couch-tv/issues/75), [#123](https://github.com/Seagey/couch-tv/issues/123)). Pressing the remote's Home button and then going to Amazon's Settings is still a Home press: couch-tv comes back.
 - **Vega OS** is Amazon's newer Linux system. It has no APKs and no ADB, but Amazon's own Developer Mode
   does allow installing your own app (free Amazon Developer account, Vega CLI on a Mac or Linux computer, a
-  USB cable once). couch-tv goes on as a WebView app the bridge opens ([FIRE-VEGA.md](FIRE-VEGA.md)); Amazon's
+  USB cable once). couch-tv goes on as a WebView app the bridge opens ([FIRE-VEGA.md](https://github.com/Seagey/couch-tv/blob/main/docs/FIRE-VEGA.md)); Amazon's
   home cannot be replaced. Amazon says future Fire TV sticks will run it.
 - **Roku** channels are BrightScript and SceneGraph, not web pages, so the home is drawn again natively
   (`roku/`) and the bridge talks to the Roku over its External Control Protocol on port 8060
@@ -157,13 +157,13 @@ Not tested by the author. Each line is what someone said worked on their own dev
   bridge path is still not seen on a real one. Roku OS 16 refuses a channel's own ECP (403), so with no
   bridge `roku/build.py --apps-from <roku address>` copies the app list and icons in at build time and the
   list is a snapshot. A sideloaded channel is always one at a time, and newer Roku OS limits
-  that protocol unless "Control by mobile apps" allows it ([ROKU.md](ROKU.md)). Roku's home screen cannot be
+  that protocol unless "Control by mobile apps" allows it ([ROKU.md](https://github.com/Seagey/couch-tv/blob/main/docs/ROKU.md)). Roku's home screen cannot be
   replaced.
 - **Panasonic Viera on My Home Screen** (Firefox OS) and older Vieras do not run Android apps or let an
   app replace the home screen. The bridge talks to the TV over its network remote (SOAP on port 55000,
   `bridge/panasonic.py`), and each time the TV comes on it opens couch-tv's home page in the TV's web
   browser. New, Beta: the browser hand off and the standby behaviour are the parts a first owner's log
-  settles ([PANASONIC.md](PANASONIC.md)). Limits: the browser bar stays visible, Panasonic's Home button
+  settles ([PANASONIC.md](https://github.com/Seagey/couch-tv/blob/main/docs/PANASONIC.md)). Limits: the browser bar stays visible, Panasonic's Home button
   still opens Panasonic's home, and the TV cannot say what is on screen, so couch-tv opens only just after
   power on. 2018 and newer sets pair once with a PIN. Panasonic's Google TV models are normal couch-tv TVs.
 - **Hisense VIDAA** does not run Android apps or let an app replace its home screen. The bridge talks to the
@@ -171,14 +171,14 @@ Not tested by the author. Each line is what someone said worked on their own dev
   home page in the TV's browser, or as a tile on firmware that still accepts one, each time the TV comes on.
   Newer firmware (2024 on) needs a client certificate the owner takes from their own copy of Hisense's app;
   couch-tv never ships it. Confirmed on a Hisense 55U7N (#128) and reported working on a 43A6N (#145); parts
-  of the protocol are still unconfirmed on other firmware ([VIDAA.md](VIDAA.md)). VIDAA's Home button cannot be taken over without root, and
+  of the protocol are still unconfirmed on other firmware ([VIDAA.md](https://github.com/Seagey/couch-tv/blob/main/docs/VIDAA.md)). VIDAA's Home button cannot be taken over without root, and
   couch-tv never roots a TV.
 - **Philips on Titan OS** does not run Android apps, has no sideloading or developer mode switch, and runs a
   web page only as a Titan app. The bridge drives it with Philips's own network remote (JointSpace, HTTPS on
   port 1926, PIN pairing, `bridge/philips.py`): power, keys, volume, inputs and opening the apps it lists. The
   pairing needs a key from Philips's own TV Remote app that the owner saves themselves; couch-tv never ships
   it. couch-tv's home could only open through a published Titan app or Titan's DevView developer app, and
-  neither exists for couch-tv yet ([PHILIPS-TITAN.md](PHILIPS-TITAN.md), "The home"). One real TV (a 43PUS8909/12,
+  neither exists for couch-tv yet ([PHILIPS-TITAN.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-TITAN.md), "The home"). One real TV (a 43PUS8909/12,
   read only, not paired) has answered the check: its JointSpace API, its mDNS announcement and its browser activity
   are confirmed, but **pairing, keys, volume, inputs, apps and the home have not run on a real Titan OS TV**
   (the rest is tested against a stand in). Titan OS is on Philips TVs sold in Europe from 2023.
@@ -188,11 +188,11 @@ Not tested by the author. Each line is what someone said worked on their own dev
   tries 1925 first, needs no login when the TV asks for none, and falls back to the paired path when it does
   (`bridge/philips.py`, `"saphi": true`). When the TV lists a browser, couch-tv's page opens in it at power on
   (`activities/browser`); that is a page that opens itself, not a home screen. New (Beta): checked against a
-  stand in only, and every protocol detail is marked UNCONFIRMED in [PHILIPS-SAPHI.md](PHILIPS-SAPHI.md).
+  stand in only, and every protocol detail is marked UNCONFIRMED in [PHILIPS-SAPHI.md](https://github.com/Seagey/couch-tv/blob/main/docs/PHILIPS-SAPHI.md).
 - **Samsung and LG** do not run Android apps or let an app replace their home screen. On a Samsung,
   couch-tv runs as a sideloaded app that the bridge opens when the TV comes on
-  ([SAMSUNG.md](SAMSUNG.md)). On an LG the same is built, through LG's Developer Mode, and has run on
-  thirteen real LGs so far ([LG.md](LG.md)). LG's home screen itself can only be touched on a rooted TV, and the known root
+  ([SAMSUNG.md](https://github.com/Seagey/couch-tv/blob/main/docs/SAMSUNG.md)). On an LG the same is built, through LG's Developer Mode, and has run on
+  thirteen real LGs so far ([LG.md](https://github.com/Seagey/couch-tv/blob/main/docs/LG.md)). LG's home screen itself can only be touched on a rooted TV, and the known root
   methods are being patched. Not recommended.
 - **Google developer verification (2026).** Google's FAQ says apps installed with ADB do not need
   verification, and enforcement outside Google Play covers phones and tablets. couch-tv installs

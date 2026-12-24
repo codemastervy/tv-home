@@ -47,6 +47,24 @@ assert.deepStrictEqual(L.canonGenres("COMEDY,FAMILY_KIDS"), [35, 10751]);
 assert.strictEqual(L.clockText(new Date(2026, 0, 1, 15, 5), "12", true), "3:05 pm");
 assert.strictEqual(L.clockText(new Date(2026, 0, 1, 15, 5), "system", true), "15:05");
 
+// --- search the way it is typed on a TV: no accents, no punctuation, best match first
+var hard = [{ title: "The Amazing Spider-Man", platform: "netflix" }, { title: "Spider-Man", platform: "netflix" }, { title: "Pok\u00e9mon", platform: "netflix" },
+  { title: "Bob's Burgers", platform: "netflix" }, { title: "Law & Order", platform: "netflix" }, { title: "Caf\u00e9", desc: "a spider film", platform: "netflix" }];
+var find = function (q) { return L.match(hard, q, [], ["netflix"]).map(function (x) { return x.title; }); };
+assert.deepStrictEqual(find("spiderman"), ["Spider-Man", "The Amazing Spider-Man"], "exact title first");
+assert.deepStrictEqual(find("spider"), ["Spider-Man", "The Amazing Spider-Man", "Caf\u00e9"], "descriptions last");
+assert.deepStrictEqual(find("pokemon"), ["Pok\u00e9mon"]); assert.deepStrictEqual(find("bobs b"), ["Bob's Burgers"]);
+assert.deepStrictEqual(find("law and"), ["Law & Order"]); assert.deepStrictEqual(find("zzz"), []);
+assert.strictEqual(find("").length, hard.length);
+assert.strictEqual(L.match([{ title: "\u0628\u0644\u0648\u064a", platform: "netflix" }], "\u0628\u0644", [], ["netflix"]).length, 1, "other scripts still match");
+
+// --- My List to the front, Surprise me
+assert.deepStrictEqual(L.listFirst([{ title: "A" }, { title: "B" }, { title: "C" }], { title: "C" }).map(function (x) { return x.title; }), ["C", "A", "B"]);
+var three = [{ title: "A" }, { title: "B" }, { title: "C" }], k3 = three.map(L.keyOf), names = function (l) { return l.map(function (x) { return x.title; }); };
+assert.deepStrictEqual(names(L.surprises(three, [k3[0]], [{ title: "b" }])), ["C"], "not the last one, not what you are watching");
+assert.deepStrictEqual(names(L.surprises(three, k3, [])), ["C"], "all seen lately: the one longest ago");
+assert.deepStrictEqual(names(L.surprises([three[0]], [k3[0]], [three[0]])), ["A"], "only one: that one");
+
 // --- TMDB: off means not one request; on means only api.themoviedb.org
 function load(fetchStub) {
   var ctx = { window: {}, fetch: fetchStub, console: console, encodeURIComponent: encodeURIComponent, Promise: Promise };
@@ -65,6 +83,10 @@ Promise.all([S.platformRow(off, net, { published: [], taste: [] }), S.search(off
     assert.ok(calls.length > 0 && calls.every(function (u) { return u.indexOf("https://api.themoviedb.org/3/") === 0; }), "only api.themoviedb.org");
     assert.ok(calls.every(function (u) { return u.indexOf("watch_region=NZ") > 0 && u.indexOf("with_watch_providers=8") > 0; }), "filtered by region and provider");
     assert.ok(calls.some(function (u) { return u.indexOf("rent") > 0; }), "rent/buy offers are asked for");
-    console.log("Logic tests passed.");
+    var before = calls.length;
+    return S.search(on, [net], "x", [], { pool: [] }).then(function () {
+      assert.strictEqual(calls.length, before, "one letter asks TMDB nothing");
+      console.log("Logic tests passed.");
+    });
   });
 }).catch(function (e) { console.error(e); process.exit(1); });

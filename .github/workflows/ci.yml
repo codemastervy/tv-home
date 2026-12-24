@@ -24,3 +24,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Home page tests
+        run: |
+          for t in tests/test_*.js; do echo "== $t"; node "$t"; done
+      - name: No ads, setup and tools
+        run: |
+          sh tests/test_no_ads.sh
+          python3 -m unittest -q tests/test_setup.py
+          bash scripts/privacy-scan.sh || true

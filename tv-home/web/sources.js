@@ -95,6 +95,7 @@
     if (cfg.demo) return Promise.resolve(L.dedupe(local));
     if (!L.tmdbActive(cfg)) return Promise.resolve(L.dedupe(local));
     var jobs;
+    if (String(q || "").trim().length === 1) return Promise.resolve(L.dedupe(local));   // one letter: too little to ask TMDB about
     if (q) {
       jobs = [tget(cfg, "/search/multi", { query: q }).then(function (j) {
         var hits = (j.results || []).filter(function (r) { return r.media_type === "movie" || r.media_type === "tv"; }).slice(0, 10);
