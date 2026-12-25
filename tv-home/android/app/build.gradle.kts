@@ -30,6 +30,8 @@ android {
     // Test builds: when COUCHTV_KEYSTORE names a keystore (a debug-style key, alias androiddebugkey,
     // password android), release builds are signed with it, so one test build can update the last (#4).
     val fixedKey = System.getenv("COUCHTV_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
+    if (fixedKey == null && !System.getenv("COUCHTV_KEYSTORE").isNullOrBlank())
+        logger.warn("TV Home: COUCHTV_KEYSTORE names a file that isn't there, so release builds are signed with this computer's debug key. They can't update an app signed with your own key.")
     signingConfigs {
         if (fixedKey != null) create("fixed") {
             storeFile = fixedKey
