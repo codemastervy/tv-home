@@ -1,7 +1,7 @@
 #!/bin/bash
 # Privacy scan. Run it before every commit and before you publish a fork.
 #
-#   scripts/privacy-scan.sh [denylist-file] [--no-history]
+#   scripts/privacy-scan.sh [denylist-file] [--no-history] [--no-gitleaks]
 #
 # Checks, in order:
 #   1. gitleaks on the working tree and on the git history (secrets, keys, tokens)
@@ -24,9 +24,11 @@ cd "$(dirname "$0")/.." || exit 2
 
 DENYLIST=""
 HISTORY=1
+GITLEAKS=1
 for a in "$@"; do
   case "$a" in
     --no-history) HISTORY=0 ;;
+    --no-gitleaks) GITLEAKS=0 ;;
     *) DENYLIST="$a" ;;
   esac
 done
@@ -41,7 +43,9 @@ TMP=$(mktemp -d "${TMPDIR:-/tmp}/privacy-scan.XXXXXX") || exit 2
 trap 'rm -f "$TMP"/history.txt; rmdir "$TMP" 2> /dev/null' EXIT
 
 echo "== 1. gitleaks"
-if command -v gitleaks > /dev/null 2>&1; then
+if [ "$GITLEAKS" = 0 ]; then
+  echo "  (skipped: --no-gitleaks)"
+elif command -v gitleaks > /dev/null 2>&1; then
   if ! gitleaks dir . --no-banner --redact -l error > /dev/null 2>&1; then
     note "gitleaks found something in the working tree (run: gitleaks dir . --redact)"
   fi

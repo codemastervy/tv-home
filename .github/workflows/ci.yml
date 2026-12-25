@@ -39,4 +39,4 @@ jobs:
         run: |
           sh tests/test_no_ads.sh
           python3 -m unittest -q tests/test_setup.py
-          bash scripts/privacy-scan.sh || true
+          bash scripts/privacy-scan.sh --no-history --no-gitleaks
